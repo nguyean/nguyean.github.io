@@ -2,11 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>The Med Student's Guide to AI</title>
 
-  <!-- Warm Editorial Fonts with clean system fallbacks -->
+  <!-- Open Graph & iOS Safari Web App Polish -->
+  <meta property="og:title" content="The Med Student's Guide to AI" />
+  <meta property="og:description" content="A cozy, zero-jargon interactive pocket playbook for using ChatGPT, Gemini Notebook, and Vera Health in medical school." />
+  <meta property="og:type" content="website" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Med AI Guide" />
+  <meta name="theme-color" content="#FAF6F0" />
+
+  <!-- Warm Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,23 +25,27 @@
        ========================================================================= */
     :root {
       --bg-paper: #FAF6F0;
-      --bg-card: #FFFFFF;
-      --bg-warm: #F4EDE2;
+      --bg-card: #FFFDF9;
+      --bg-warm: #F3ECE1;
       --border-soft: #E8DFD3;
-      --ink: #2C221E;
-      --mocha: #6B5B53;
-      --sage: #4E6E58;
-      --sage-dark: #3B5644;
-      --sage-tint: #E6EFE9;
-      --sage-border: #C4D9CB;
-      --terra: #C86D51;
-      --terra-dark: #A9563D;
-      --terra-tint: #FBECE6;
-      --terra-border: #F0C9BA;
+      --ink: #2B231D;
+      --cocoa: #6B5E54;
+      --sage: #467355;
+      --sage-dark: #355941;
+      --sage-tint: #EAF3EC;
+      --sage-border: #C4DEC9;
+      --terra: #C96442;
+      --terra-dark: #A64E31;
+      --terra-tint: #FDF0EB;
+      --terra-border: #F2C9BA;
+      --amber: #D98B26;
+      --amber-dark: #A86814;
+      --amber-tint: #FFF7E6;
+      --amber-border: #F3D9A4;
       --radius-xl: 20px;
-      --radius-lg: 16px;
+      --radius-lg: 15px;
       --radius-md: 12px;
-      --shadow-card: 0 3px 14px rgba(44, 34, 30, 0.05);
+      --shadow-card: 0 3px 14px rgba(43, 35, 29, 0.05);
       --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
@@ -47,6 +59,7 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--bg-paper);
     }
 
     body {
@@ -54,12 +67,16 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 15px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      padding-bottom: 56px;
+      line-height: 1.58;
+      overflow-x: clip;
+      /* Universal text copyability on iPhone Safari */
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
     }
 
-    h1, h2, h3, .serif {
+    h1, h2, h3, h4, .serif {
       font-family: var(--font-serif);
       color: var(--ink);
       line-height: 1.24;
@@ -71,129 +88,151 @@
       background: none;
       border: none;
       cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    input, textarea {
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      font-family: inherit;
+    }
+
+    /* Keep text inside cards/prompts/explanations 100% selectable */
+    .card, .flashcard-body, .prompt-text, .template-box, .explanation-text {
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
     }
 
     /* =========================================================================
-       2. STICKY COMPACT TOP PROGRESS BAR
+       2. STICKY TOP HEADER & 5-COLUMN EQUAL CHAPTER STEPPER (ZERO H-SCROLL)
        ========================================================================= */
-    .top-bar {
+    .top-header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: rgba(250, 246, 240, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
+      padding-top: env(safe-area-inset-top);
     }
 
-    .top-bar-inner {
-      max-width: 660px;
+    .top-inner {
+      max-width: 680px;
       margin: 0 auto;
-      padding: 12px 16px 10px;
+      padding: 10px 14px 10px;
     }
 
     .brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .brand-title {
       font-family: var(--font-serif);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
       background: var(--sage);
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 14px;
       flex-shrink: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .chapter-counter {
+    .top-counter {
       font-size: 12px;
       font-weight: 700;
-      color: var(--sage);
+      color: var(--sage-dark);
       background: var(--sage-tint);
       border: 1px solid var(--sage-border);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .nav-pills {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+    /* Equal 5-column grid — all 5 chapters visible at once on 390px iPhone 14 */
+    .stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
     }
 
-    .nav-pills::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-pill {
-      min-height: 38px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
+    .step-btn {
+      min-height: 44px;
+      padding: 5px 3px;
+      border-radius: 11px;
       border: 1.5px solid var(--border-soft);
       background: var(--bg-card);
-      color: var(--mocha);
-      display: inline-flex;
+      color: var(--cocoa);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 1px;
       transition: all 0.2s ease;
+      text-align: center;
     }
 
-    .nav-pill.active {
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .step-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .step-btn.active {
       background: var(--sage);
       border-color: var(--sage);
       color: #fff;
     }
 
-    .nav-pill.completed:not(.active) {
+    .step-btn.done:not(.active) {
       background: var(--sage-tint);
       border-color: var(--sage-border);
       color: var(--sage-dark);
     }
 
     /* =========================================================================
-       3. LAYOUT, CARDS & ACTIVITY BADGES
+       3. MAIN CONTAINER, CARDS & STATUS PILLS
        ========================================================================= */
     .container {
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 20px 16px 0;
+      padding: 16px 14px 12px;
     }
 
     .chapter {
       display: none;
-      animation: fadeSlide 0.28s ease-out;
+      animation: fadeUp 0.25s ease-out;
     }
 
     .chapter.active {
       display: block;
     }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -201,17 +240,17 @@
       background: var(--bg-warm);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-xl);
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
     }
 
     .hero-card h2 {
-      font-size: 25px;
+      font-size: 24px;
       margin: 6px 0 8px;
     }
 
     .hero-card p {
-      color: var(--mocha);
+      color: var(--cocoa);
       font-size: 14.5px;
     }
 
@@ -220,8 +259,8 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--sage);
+      letter-spacing: 0.05em;
+      color: var(--sage-dark);
       background: var(--sage-tint);
       padding: 4px 10px;
       border-radius: 999px;
@@ -232,42 +271,47 @@
       background: var(--terra-tint);
     }
 
-    .activity-card {
+    .eyebrow.amber {
+      color: var(--amber-dark);
+      background: var(--amber-tint);
+    }
+
+    .card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-soft);
       border-radius: var(--radius-xl);
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-card);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
-      scroll-margin-top: 116px;
+      scroll-margin-top: 120px;
     }
 
-    .activity-card.explored {
+    .card.explored {
       border-color: var(--sage-border);
     }
 
-    /* Terracotta Pulse Highlight when "Take me to what I missed" is clicked */
-    @keyframes terraPulse {
-      0% { box-shadow: 0 0 0 0 rgba(200, 109, 81, 0.55); border-color: var(--terra); }
-      50% { box-shadow: 0 0 0 10px rgba(200, 109, 81, 0.12); border-color: var(--terra); }
-      100% { box-shadow: 0 0 0 0 rgba(200, 109, 81, 0); border-color: var(--border-soft); }
+    /* Warm Amber Glow Pulse when "Take me to what I missed" is tapped */
+    @keyframes amberGlow {
+      0% { box-shadow: 0 0 0 0 rgba(217, 139, 38, 0.55); border-color: var(--amber); }
+      50% { box-shadow: 0 0 0 10px rgba(217, 139, 38, 0.14); border-color: var(--amber); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 139, 38, 0); border-color: var(--border-soft); }
     }
 
-    .pulse-highlight {
-      animation: terraPulse 0.95s ease-in-out 2;
+    .amber-pulse {
+      animation: amberGlow 0.9s ease-in-out 2;
     }
 
-    .activity-head {
+    .card-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .activity-head h3 {
-      font-size: 19px;
+    .card-head h3 {
+      font-size: 18.5px;
     }
 
     .status-pill {
@@ -277,10 +321,10 @@
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
-      background: var(--terra-tint);
-      color: var(--terra-dark);
-      border: 1px solid var(--terra-border);
-      transition: all 0.25s ease;
+      background: var(--amber-tint);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+      transition: all 0.2s ease;
     }
 
     .status-pill.done {
@@ -290,39 +334,51 @@
     }
 
     .subtext {
-      color: var(--mocha);
+      color: var(--cocoa);
       font-size: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .tip-box {
+    .counter-line {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--cocoa);
+      margin-bottom: 10px;
+    }
+
+    .callout {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      background: var(--sage-tint);
-      border: 1px solid var(--sage-border);
       border-radius: var(--radius-lg);
       padding: 12px 14px;
       font-size: 13.5px;
-      margin-top: 14px;
+      margin-top: 12px;
+      background: var(--sage-tint);
+      border: 1px solid var(--sage-border);
     }
 
-    .tip-box.terra {
+    .callout.terra {
       background: var(--terra-tint);
       border-color: var(--terra-border);
     }
 
-    /* Reusable Buttons */
+    .callout.amber {
+      background: var(--amber-tint);
+      border-color: var(--amber-border);
+    }
+
+    /* Buttons & 1-Tap Copy Buttons */
     .btn {
       min-height: 46px;
-      padding: 11px 18px;
+      padding: 11px 16px;
       border-radius: var(--radius-lg);
       font-size: 14px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.2s ease;
     }
 
@@ -340,13 +396,13 @@
       cursor: not-allowed;
     }
 
-    .btn-terra {
-      background: var(--terra);
+    .btn-amber {
+      background: var(--amber);
       color: #fff;
     }
 
-    .btn-terra:hover {
-      background: var(--terra-dark);
+    .btn-amber:hover {
+      background: var(--amber-dark);
     }
 
     .btn-outline {
@@ -370,131 +426,91 @@
       font-weight: 700;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       margin-top: 10px;
+      transition: all 0.2s ease;
     }
 
     .copy-btn.copied {
       background: var(--sage);
-      color: #fff;
       border-color: var(--sage);
+      color: #fff;
+    }
+
+    .copy-btn.fallback {
+      background: var(--amber-tint);
+      border-color: var(--amber);
+      color: var(--amber-dark);
     }
 
     /* =========================================================================
-       4. CHAPTER 1: FLASHCARDS & FAST VS DEEP TOGGLE
+       4. CHAPTER 1: 2x2 TAP-TO-FLIP STUDY CARDS
        ========================================================================= */
-    .card-grid-2 {
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    @media (min-width: 520px) {
-      .card-grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .flashcard {
-      width: 100%;
-      text-align: left;
+    .flip-card {
       background: var(--bg-paper);
       border: 1.5px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: 15px;
-      min-height: 122px;
+      padding: 13px;
+      min-height: 148px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+      cursor: pointer;
       transition: all 0.22s ease;
     }
 
-    .flashcard.flipped {
+    .flip-card.flipped {
       background: var(--sage-tint);
       border-color: var(--sage);
     }
 
-    .fc-top {
+    .flip-top {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: center;
       gap: 6px;
     }
 
-    .fc-title {
+    .flip-title {
       font-family: var(--font-serif);
-      font-size: 16.5px;
+      font-size: 15px;
       font-weight: 700;
+      line-height: 1.2;
     }
 
-    .fc-tag {
+    .flip-hint {
       font-size: 11px;
       font-weight: 700;
-      color: var(--sage);
+      color: var(--sage-dark);
       background: #fff;
       border: 1px solid var(--border-soft);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .fc-body {
-      font-size: 13.5px;
-      color: var(--mocha);
+    .flashcard-body {
+      font-size: 13px;
+      color: var(--cocoa);
+      line-height: 1.45;
     }
 
-    .flashcard.flipped .fc-body {
+    .flip-card.flipped .flashcard-body {
       color: var(--ink);
     }
 
-    .mini-counter {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--mocha);
-      margin-bottom: 10px;
-    }
-
-    /* Segmented Toggle */
-    .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--bg-warm);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 4px;
-      gap: 4px;
-      margin-bottom: 12px;
-    }
-
-    .seg-btn {
-      min-height: 44px;
-      border-radius: var(--radius-md);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--mocha);
-      transition: all 0.2s ease;
-    }
-
-    .seg-btn.active-sage {
-      background: var(--sage);
-      color: #fff;
-    }
-
-    .seg-btn.active-terra {
-      background: var(--terra);
-      color: #fff;
-    }
-
-    .mode-panel {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 15px;
-      font-size: 14px;
-    }
-
     /* =========================================================================
-       5. CHAPTER 2: GOLDFISH DESK & CONTEXT/MEMORY SORTER
+       5. CHAPTER 2: GOLDFISH DESK & HALLUCINATION DETECTIVE
        ========================================================================= */
     .meter-row {
       display: flex;
@@ -504,7 +520,7 @@
       gap: 6px;
       font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .meter-track {
@@ -518,48 +534,47 @@
 
     .meter-fill {
       height: 100%;
-      width: 10%;
+      width: 8%;
       background: var(--sage);
       border-radius: 999px;
       transition: width 0.3s ease, background-color 0.3s ease;
     }
 
-    .desk-box {
+    .desk-surface {
       background: var(--bg-paper);
-      border: 2px dashed #D8CCBE;
+      border: 2px dashed #D7CBB9;
       border-radius: var(--radius-lg);
       padding: 12px;
-      min-height: 138px;
+      min-height: 132px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    .desk-note {
+    .desk-chip {
       font-size: 12.5px;
       font-weight: 600;
       padding: 7px 10px;
       border-radius: 10px;
       background: #fff;
       border: 1px solid var(--border-soft);
-      transition: all 0.35s ease;
+      transition: all 0.3s ease;
     }
 
-    .desk-note.pinned {
+    .desk-chip.pinned {
       background: var(--sage);
-      color: #fff;
       border-color: var(--sage);
+      color: #fff;
     }
 
-    .desk-note.fading {
-      opacity: 0.42;
-      filter: blur(0.6px);
+    .desk-chip.fading {
+      opacity: 0.45;
+      filter: blur(0.5px);
     }
 
-    .desk-note.dropped {
-      opacity: 0.22;
-      filter: blur(1.1px);
+    .desk-chip.foggy {
+      opacity: 0.25;
       text-decoration: line-through;
     }
 
@@ -572,203 +587,209 @@
     .desk-reply {
       background: var(--bg-warm);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 11px 13px;
       font-size: 13.5px;
       margin-bottom: 12px;
     }
 
-    .btn-pair {
-      display: flex;
-      flex-direction: column;
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 8px;
     }
 
-    @media (min-width: 480px) {
-      .btn-pair {
-        flex-direction: row;
-      }
-      .btn-pair .btn {
-        flex: 1;
+    @media (min-width: 440px) {
+      .btn-row-2 {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
-    /* Sort Cards */
-    .sort-item {
+    /* Hallucination Detective */
+    .hal-claim-box {
       background: var(--bg-paper);
-      border: 1px solid var(--border-soft);
+      border: 1.5px solid var(--border-soft);
       border-radius: var(--radius-lg);
       padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .sort-q {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .sort-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .sort-btn {
-      min-height: 44px;
-      padding: 8px 10px;
+    .hal-choice-btn {
+      min-height: 48px;
       border-radius: var(--radius-md);
-      background: #fff;
       border: 1.5px solid var(--border-soft);
-      font-size: 13px;
+      background: #fff;
+      font-size: 14px;
       font-weight: 700;
       transition: all 0.2s ease;
     }
 
-    .sort-btn.correct {
+    .hal-choice-btn.correct {
       background: var(--sage-tint);
       border-color: var(--sage);
       color: var(--sage-dark);
     }
 
-    .sort-btn.wrong {
+    .hal-choice-btn.wrong {
       background: var(--terra-tint);
       border-color: var(--terra);
       color: var(--terra-dark);
     }
 
-    .sort-fb {
-      font-size: 13px;
-      color: var(--mocha);
-      margin-top: 8px;
+    .hal-feedback {
       display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-warm);
+      font-size: 13.5px;
     }
 
-    .sort-fb.show {
+    .hal-feedback.show {
       display: block;
     }
 
     /* =========================================================================
-       6. CHAPTER 3: HALLUCINATION DETECTIVE & PROMPT GLOW-UP
+       6. CHAPTER 3: PROMPT GLOW-UP LAB (2-COL WRAPPING GRID — ZERO H-SCROLL)
        ========================================================================= */
-    .hal-option {
-      width: 100%;
-      text-align: left;
-      min-height: 54px;
-      padding: 14px;
-      border-radius: var(--radius-lg);
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .scenario-btn {
+      min-height: 48px;
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
       border: 1.5px solid var(--border-soft);
       background: var(--bg-paper);
-      font-size: 14px;
-      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
       transition: all 0.2s ease;
     }
 
-    .hal-option:hover:not(:disabled) {
-      border-color: var(--sage);
+    /* 5th item spans full width cleanly so there is no orphan gap */
+    .scenario-btn.span-full {
+      grid-column: span 2;
     }
 
-    .hal-option.is-fake {
-      background: var(--terra-tint);
-      border-color: var(--terra);
-    }
-
-    .hal-option.is-real {
-      background: var(--sage-tint);
-      border-color: var(--sage);
-    }
-
-    .hal-fb {
-      display: none;
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
-      font-size: 13.5px;
-      margin-bottom: 12px;
-      background: var(--bg-warm);
-    }
-
-    .hal-fb.show {
-      display: block;
-    }
-
-    .pill-strip {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      scrollbar-width: none;
-    }
-
-    .pill-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .scenario-pill {
-      min-height: 40px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      border: 1.5px solid var(--border-soft);
-      background: var(--bg-paper);
-      color: var(--mocha);
-    }
-
-    .scenario-pill.active {
+    .scenario-btn.active {
       background: var(--ink);
       border-color: var(--ink);
       color: #fff;
     }
 
-    .prompt-box {
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      border: 1.5px solid var(--sage-border);
-      background: var(--sage-tint);
-    }
-
-    .prompt-box.bad {
-      border-color: var(--terra-border);
-      background: var(--terra-tint);
-    }
-
-    .formula-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .formula-chip {
+    .scenario-btn .sc-check {
       font-size: 12px;
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .scenario-btn.active .sc-check {
+      color: #A7DFB9;
+    }
+
+    .compare-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prompt-card {
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .prompt-card.before {
+      background: var(--terra-tint);
+      border-color: var(--terra-border);
+    }
+
+    .prompt-card.after {
+      background: var(--sage-tint);
+      border-color: var(--sage-border);
+    }
+
+    .prompt-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .prompt-card.before .prompt-label { color: var(--terra-dark); }
+    .prompt-card.after .prompt-label { color: var(--sage-dark); }
+
+    .prompt-text {
+      font-size: 14px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--sage-border);
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .why-line {
+      font-size: 13px;
+      color: var(--cocoa);
+      margin-top: 8px;
     }
 
     /* =========================================================================
-       7. CHAPTER 4: CHATGPT POWER-UP (FREE PLAN)
+       7. CHAPTER 4: CHATGPT FREE POWER-UP (EQUAL GRIDS, NO H-SCROLL)
        ========================================================================= */
-    .mock-bar {
+    .seg-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cocoa);
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .mock-chat-bar {
       background: var(--bg-paper);
       border: 1.5px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 13px;
     }
 
-    .mock-input {
+    .mock-input-box {
       background: #fff;
-      border: 1.5px solid var(--border-soft);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px;
       font-size: 13.5px;
-      color: var(--mocha);
+      color: var(--cocoa);
       margin-bottom: 10px;
     }
 
-    .mock-actions {
+    .mock-bar-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -776,127 +797,169 @@
       flex-wrap: wrap;
     }
 
-    .think-pill {
+    .think-btn {
       min-height: 44px;
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
       border: 1.5px solid var(--border-soft);
       background: #fff;
-      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
       transition: all 0.2s ease;
     }
 
-    .think-pill.on {
+    .think-btn.on {
       background: var(--sage);
       border-color: var(--sage);
       color: #fff;
     }
 
-    /* 3-Row Switcher */
-    .row-tabs {
+    /* 3-Row Equal Grid Tabs */
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       margin-bottom: 12px;
     }
 
-    .row-tab {
+    .tab-3 {
       min-height: 46px;
-      padding: 8px 6px;
+      padding: 7px 5px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-soft);
       background: var(--bg-paper);
-      font-size: 12.5px;
+      color: var(--cocoa);
+      font-size: 12px;
       font-weight: 700;
-      color: var(--mocha);
       text-align: center;
+      line-height: 1.2;
       transition: all 0.2s ease;
     }
 
-    .row-tab.active {
+    .tab-3.active {
       background: var(--sage);
       border-color: var(--sage);
       color: #fff;
     }
 
-    .row-tab.visited:not(.active) {
+    .tab-3.seen:not(.active) {
       background: var(--sage-tint);
       border-color: var(--sage-border);
       color: var(--sage-dark);
     }
 
-    .row-panel {
+    .panel-box {
       background: var(--bg-paper);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: 15px;
+      padding: 14px;
       font-size: 14px;
     }
 
-    .template-pre {
+    .template-box {
       background: #fff;
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 10px 12px;
-      font-size: 12.5px;
+      padding: 11px 12px;
+      font-size: 13px;
       white-space: pre-wrap;
       margin-top: 10px;
+      line-height: 1.48;
       color: var(--ink);
     }
 
-    /* =========================================================================
-       8. CHAPTER 5: MED STACK & VERA HEALTH
-       ========================================================================= */
-    .picker-list {
+    /* Privacy Switchboard */
+    .switch-row {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .picker-btn {
-      min-height: 48px;
-      padding: 12px 14px;
-      border-radius: var(--radius-lg);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
       border: 1.5px solid var(--border-soft);
       background: var(--bg-paper);
-      text-align: left;
-      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+
+    .switch-row.on {
+      background: #fff;
+      border-color: var(--sage-border);
+    }
+
+    .switch-toggle {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: #D5CBBF;
+      padding: 3px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .switch-toggle.on {
+      background: var(--sage);
+    }
+
+    .switch-knob {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-toggle.on .switch-knob {
+      transform: translateX(20px);
+    }
+
+    /* =========================================================================
+       8. CHAPTER 5: POLAND STACK, VERA HEALTH & POCKET COPY VAULT
+       ========================================================================= */
+    .tool-btn {
+      min-height: 54px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-paper);
+      font-size: 13px;
       font-weight: 700;
+      text-align: left;
+      line-height: 1.3;
       transition: all 0.2s ease;
     }
 
-    .picker-btn.active {
+    .tool-btn.active {
       background: var(--sage);
       border-color: var(--sage);
       color: #fff;
     }
 
-    .verdict-dark {
+    .verdict-card {
       background: var(--ink);
       color: #FAF6F0;
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
+      margin-top: 12px;
       font-size: 13.5px;
     }
 
-    .verdict-dark h4 {
-      font-family: var(--font-serif);
+    .verdict-card h4 {
       color: #fff;
-      font-size: 18px;
+      font-size: 17px;
       margin-bottom: 4px;
     }
 
-    .cite-btn {
+    .cite-chip {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 28px;
-      height: 26px;
-      padding: 0 7px;
-      border-radius: 6px;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
       background: var(--sage-tint);
       border: 1px solid var(--sage-border);
       color: var(--sage-dark);
@@ -905,132 +968,152 @@
       margin: 0 2px;
     }
 
-    .cite-btn.active {
+    .cite-chip.active {
       background: var(--sage);
       color: #fff;
     }
 
-    .calc-row {
+    .calc-item {
       width: 100%;
       min-height: 46px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-soft);
       background: #fff;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       font-size: 13.5px;
       font-weight: 600;
       margin-bottom: 7px;
       text-align: left;
     }
 
-    .calc-row.checked {
+    .calc-item.checked {
       background: var(--sage-tint);
       border-color: var(--sage);
     }
 
-    /* =========================================================================
-       9. CHAPTER FOOTER & EXPLORATION STATUS PILL
-       ========================================================================= */
-    .chapter-footer {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .footer-status-row {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .chapter-progress-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--bg-warm);
-      color: var(--mocha);
+    .vault-item {
+      background: var(--bg-paper);
       border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 10px;
     }
 
-    .chapter-progress-pill.all-done {
-      background: var(--sage-tint);
-      color: var(--sage-dark);
-      border-color: var(--sage-border);
+    .footer-reset-row {
+      text-align: center;
+      margin: 18px 0 8px;
     }
 
-    .footer-nav-row {
+    .reset-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cocoa);
+      text-decoration: underline;
+      padding: 8px 12px;
+    }
+
+    /* =========================================================================
+       9. STICKY BOTTOM CHAPTER BAR (iPHONE 14 SAFE-AREA AWARE)
+       ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-soft);
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
+    .bottom-nav .btn {
+      flex: 1;
+    }
+
     /* =========================================================================
-       10. WARM WARNING MODAL / BOTTOM-SHEET & COMPLETION CARD
+       10. iOS-STYLE WARNING & COMPLETION BOTTOM SHEET
        ========================================================================= */
-    .modal-backdrop {
+    .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(44, 34, 30, 0.48);
+      background: rgba(43, 35, 29, 0.48);
       backdrop-filter: blur(3px);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 12px;
+      padding: 0;
     }
 
     @media (min-width: 560px) {
-      .modal-backdrop {
+      .sheet-backdrop {
         align-items: center;
+        padding: 16px;
       }
     }
 
-    .modal-backdrop.open {
+    .sheet-backdrop.open {
       display: flex;
-      animation: fadeSlide 0.22s ease-out;
+      animation: fadeUp 0.2s ease-out;
     }
 
-    .modal-sheet {
+    .bottom-sheet {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: var(--bg-card);
-      border-radius: 22px;
-      padding: 22px 20px 20px;
-      box-shadow: 0 16px 40px rgba(44, 34, 30, 0.22);
-      border: 1px solid var(--border-soft);
+      border-radius: 24px 24px 0 0;
+      padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 32px rgba(43, 35, 29, 0.22);
+      border-top: 1px solid var(--border-soft);
     }
 
-    .modal-sheet h3 {
-      font-size: 21px;
-      margin-bottom: 8px;
+    @media (min-width: 560px) {
+      .bottom-sheet {
+        border-radius: 22px;
+        padding: 22px;
+      }
     }
 
-    .missed-list {
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #D8CEC2;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-list {
       list-style: none;
-      margin: 12px 0 18px;
+      margin: 12px 0 16px;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
-    .missed-list li {
-      background: var(--terra-tint);
-      border: 1px solid var(--terra-border);
-      color: var(--ink);
+    .sheet-list li {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
       padding: 9px 12px;
       border-radius: var(--radius-md);
       font-size: 13.5px;
       font-weight: 600;
     }
 
-    .modal-actions {
+    .sheet-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1038,11 +1121,9 @@
 
     .btn-ghost {
       min-height: 44px;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
-      color: var(--mocha);
-      text-align: center;
-      padding: 8px;
+      color: var(--cocoa);
       border-radius: var(--radius-md);
     }
 
@@ -1055,23 +1136,23 @@
 <body>
 
   <!-- =========================================================================
-       STICKY TOP PROGRESS BAR
+       STICKY TOP HEADER + 5-COLUMN EQUAL STEPPER
        ========================================================================= -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
+  <header class="top-header">
+    <div class="top-inner">
       <div class="brand-row">
         <div class="brand-title">
-          <span class="brand-icon" aria-hidden="true">☕</span>
+          <span class="brand-badge" aria-hidden="true">☕</span>
           <span>The Med Student's Guide to AI</span>
         </div>
-        <span class="chapter-counter" id="topCounter">1 / 5</span>
+        <span class="top-counter" id="topCounter">Ch 1 / 5</span>
       </div>
-      <nav class="nav-pills" id="topNav" aria-label="Chapters">
-        <button class="nav-pill active" data-ch="0">1. Basics</button>
-        <button class="nav-pill" data-ch="1">2. Goldfish Desk</button>
-        <button class="nav-pill" data-ch="2">3. Fakes &amp; Prompts</button>
-        <button class="nav-pill" data-ch="3">4. ChatGPT Free</button>
-        <button class="nav-pill" data-ch="4">5. Poland Stack</button>
+      <nav class="stepper-grid" id="stepperGrid" aria-label="Chapters">
+        <button class="step-btn active" data-ch="0"><span class="step-num">Ch 1</span><span class="step-lbl">Basics</span></button>
+        <button class="step-btn" data-ch="1"><span class="step-num">Ch 2</span><span class="step-lbl">Desk</span></button>
+        <button class="step-btn" data-ch="2"><span class="step-num">Ch 3</span><span class="step-lbl">Prompts</span></button>
+        <button class="step-btn" data-ch="3"><span class="step-num">Ch 4</span><span class="step-lbl">ChatGPT</span></button>
+        <button class="step-btn" data-ch="4"><span class="step-num">Ch 5</span><span class="step-lbl">Stack</span></button>
       </nav>
     </div>
   </header>
@@ -1079,314 +1160,257 @@
   <main class="container">
 
     <!-- =======================================================================
-         CHAPTER 1: HOW AI ACTUALLY WORKS
+         CHAPTER 1: HOW AI ACTUALLY THINKS
          ======================================================================= -->
     <section class="chapter active" id="chapter-0">
       <div class="hero-card">
         <span class="eyebrow">Chapter 1 • The Basics</span>
-        <h2>How AI Actually Works</h2>
-        <p>Think of AI as a fast, eager first-year intern at a coffee shop—brilliant at explaining concepts, terrible if you don't know how its desk works.</p>
+        <h2>How AI Actually Thinks</h2>
+        <p>Think of AI less like Google and more like a brilliant, sleep-deprived study buddy who guesses the next best word.</p>
       </div>
 
-      <!-- Activity 1A: 4 Concept Flashcards -->
-      <div class="activity-card" id="act-1A">
-        <div class="activity-head">
-          <h3>Flip all 4 concept cards</h3>
+      <div class="card" id="act-1A">
+        <div class="card-head">
+          <h3>Tap-to-Flip Study Cards</h3>
           <span class="status-pill" id="pill-1A">Try me</span>
         </div>
-        <p class="subtext">Tap each card to learn the only 4 AI words you actually need for med school.</p>
-        <div class="mini-counter" id="fcCounter">0 of 4 flipped</div>
+        <p class="subtext">Tap at least 2 of these 4 cards to learn the only AI terms you need. (All text is selectable if you want to copy a note!)</p>
+        <div class="counter-line" id="fcCounter">Flipped 0 / 4 — try at least 2</div>
 
-        <div class="card-grid-2">
-          <button class="flashcard" type="button" data-fc="0" onclick="flipCard(this)">
-            <div class="fc-top">
-              <span class="fc-title">Model</span>
-              <span class="fc-tag">Tap ↻</span>
+        <div class="grid-2">
+          <div class="flip-card" role="button" tabindex="0" data-fc="0" onclick="handleFlipCard(this)">
+            <div class="flip-top">
+              <span class="flip-title">1. The Model</span>
+              <span class="flip-hint">Flip ↻</span>
             </div>
-            <div class="fc-body"
+            <div class="flashcard-body"
                  data-front="The brain inside the app doing the actual thinking."
                  data-back="ChatGPT is the app; the Model is the engine. Fast models are great for flashcards; Thinking models pause to reason through tough physiology.">
               The brain inside the app doing the actual thinking.
             </div>
-          </button>
+          </div>
 
-          <button class="flashcard" type="button" data-fc="1" onclick="flipCard(this)">
-            <div class="fc-top">
-              <span class="fc-title">Prompt</span>
-              <span class="fc-tag">Tap ↻</span>
+          <div class="flip-card" role="button" tabindex="0" data-fc="1" onclick="handleFlipCard(this)">
+            <div class="flip-top">
+              <span class="flip-title">2. The Prompt</span>
+              <span class="flip-hint">Flip ↻</span>
             </div>
-            <div class="fc-body"
-                 data-front="Your instruction—like briefing a junior intern."
-                 data-back="Vague brief = boring textbook wall. Clear brief (Role + Level + Format) = a sharp, exam-ready study partner.">
-              Your instruction—like briefing a junior intern.
+            <div class="flashcard-body"
+                 data-front="Your question or brief—like instructing a junior intern."
+                 data-back="Vague brief = boring textbook wall. Clear brief (Role + Poland/EU context + Format) = a sharp, exam-ready study partner.">
+              Your question or brief—like instructing a junior intern.
             </div>
-          </button>
+          </div>
 
-          <button class="flashcard" type="button" data-fc="2" onclick="flipCard(this)">
-            <div class="fc-top">
-              <span class="fc-title">Context</span>
-              <span class="fc-tag">Tap ↻</span>
+          <div class="flip-card" role="button" tabindex="0" data-fc="2" onclick="handleFlipCard(this)">
+            <div class="flip-top">
+              <span class="flip-title">3. Context Window</span>
+              <span class="flip-hint">Flip ↻</span>
             </div>
-            <div class="fc-body"
-                 data-front="The desk space open in THIS single chat."
-                 data-back="On every reply, AI re-reads the whole desk from Turn 1. Mix 3 subjects in one chat and answers get sloppy.">
-              The desk space open in THIS single chat.
+            <div class="flashcard-body"
+                 data-front="The study desk open inside THIS single chat."
+                 data-back="Every reply re-reads the entire desk from Turn 1. Pile on 3 different subjects and the desk overflows—answers get sloppy.">
+              The study desk open inside THIS single chat.
             </div>
-          </button>
+          </div>
 
-          <button class="flashcard" type="button" data-fc="3" onclick="flipCard(this)">
-            <div class="fc-top">
-              <span class="fc-title">Memory</span>
-              <span class="fc-tag">Tap ↻</span>
+          <div class="flip-card" role="button" tabindex="0" data-fc="3" onclick="handleFlipCard(this)">
+            <div class="flip-top">
+              <span class="flip-title">4. Memory</span>
+              <span class="flip-hint">Flip ↻</span>
             </div>
-            <div class="fc-body"
+            <div class="flashcard-body"
                  data-front="Sticky notes saved on the wall across future chats."
-                 data-back="Handy for remembering you study medicine in Poland—but prune old notes occasionally so random chats don't bias new ones.">
+                 data-back="Handy for remembering you study medicine in Poland—just tidy it up occasionally so random old chats don't bias new ones.">
               Sticky notes saved on the wall across future chats.
             </div>
-          </button>
-        </div>
-      </div>
-
-      <!-- Activity 1B: Fast vs Deep Thinker -->
-      <div class="activity-card" id="act-1B">
-        <div class="activity-head">
-          <h3>Test Fast vs. Deep Thinker</h3>
-          <span class="status-pill" id="pill-1B">Try me</span>
-        </div>
-        <p class="subtext">Switch between the two modes to see when to use each brain while studying.</p>
-
-        <div class="segmented">
-          <button class="seg-btn active-sage" id="modeFastBtn" onclick="setThinkCompare('fast')">⚡ Everyday Fast</button>
-          <button class="seg-btn" id="modeDeepBtn" onclick="setThinkCompare('deep')">🧠 Think / Reasoning</button>
-        </div>
-
-        <div class="mode-panel" id="modeComparePanel">
-          <strong>Everyday Fast Mode:</strong> Instant replies. Best for quick definitions, Polish/English medical terms, flashcards, and summarizing short lecture paragraphs.
-        </div>
-      </div>
-
-      <div class="chapter-footer">
-        <div class="footer-status-row">
-          <span class="chapter-progress-pill" id="prog-0">0 of 2 activities explored</span>
-        </div>
-        <div class="footer-nav-row">
-          <button class="btn btn-outline" disabled style="opacity:0.35;cursor:not-allowed;">← Back</button>
-          <button class="btn btn-sage" onclick="requestChapter(1)">Next Chapter →</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         CHAPTER 2: THE GOLDFISH DESK
+         CHAPTER 2: WHY LONG CHATS GET DUMB & WHY AI LIES
          ======================================================================= -->
     <section class="chapter" id="chapter-1">
       <div class="hero-card">
-        <span class="eyebrow terra">Chapter 2 • Why Long Chats Degrade</span>
-        <h2>The Goldfish Desk</h2>
-        <p>AI has no real memory inside a chat—every single reply re-sends the <strong>entire conversation from Turn 1</strong>. On ChatGPT Free, the desk holds ~27K tokens.</p>
+        <span class="eyebrow terra">Chapter 2 • Context &amp; Hallucinations</span>
+        <h2>Why Long Chats Get Dumb &amp; Why AI Lies</h2>
+        <p>Two quick mental models that immediately put you ahead of 90% of AI users in med school.</p>
       </div>
 
-      <!-- Activity 2A: 10-Turn Goldfish Desk Simulator -->
-      <div class="activity-card" id="act-2A">
-        <div class="activity-head">
-          <h3>Run the Goldfish Desk simulator</h3>
+      <!-- Activity 2A: Goldfish Desk Simulator -->
+      <div class="card" id="act-2A">
+        <div class="card-head">
+          <h3>The Goldfish Desk Simulator</h3>
           <span class="status-pill" id="pill-2A">Try me</span>
         </div>
-        <p class="subtext">Tap <strong>+ Send Message</strong> at least 4 times to watch what happens to your early study rules as the desk overflows.</p>
+        <p class="subtext">Every message re-sends the <strong>entire conversation</strong> back to the AI. Tap <strong>+ Send Follow-up</strong> at least 3 times to watch the 27K ChatGPT Free desk hit the Brain Fog Zone.</p>
 
         <div class="meter-row">
-          <span id="deskTurnTxt">Turn 0 / 10 • 2.5K / 27K tokens</span>
-          <span id="deskHealthTxt" style="color: var(--sage);">100% Sharp</span>
+          <span id="deskTurnTxt">Turn 0 / 10 • 2.2K / 27K tokens</span>
+          <span id="deskZoneTxt" style="color:var(--sage);">Fresh Desk</span>
         </div>
         <div class="meter-track">
-          <div class="meter-fill" id="deskBar"></div>
+          <div class="meter-fill" id="deskFill"></div>
         </div>
 
-        <div class="desk-box">
-          <div class="desk-note pinned" id="pinnedRule">
+        <div class="desk-surface">
+          <div class="desk-chip pinned" id="deskPinned">
             📌 Turn 1 Rule: "Med student in Poland • EU/ESC guidelines • Short bullets"
           </div>
-          <div class="desk-tags" id="deskNotesArea">
-            <span class="desk-note" style="color:var(--mocha);">Clean desk — tap below to send your first message!</span>
+          <div class="desk-tags" id="deskTags">
+            <span class="desk-chip" style="color:var(--cocoa);">Clean desk! Tap below to start a study chat.</span>
           </div>
         </div>
 
-        <div class="desk-reply" id="deskReplyBox">
-          <strong>AI Sharpness:</strong> Fresh desk! Your rules are crystal clear.
+        <div class="desk-reply explanation-text" id="deskReply">
+          <strong>AI Sharpness:</strong> 100% sharp—your Turn 1 rules are front and center.
         </div>
 
-        <div class="btn-pair">
-          <button class="btn btn-sage" id="deskSendBtn" onclick="sendDeskTurn()">+ Send Message</button>
+        <div class="btn-row-2">
+          <button class="btn btn-sage" id="deskAddBtn" onclick="addDeskTurn()">+ Send Follow-up</button>
           <button class="btn btn-outline" onclick="resetDesk()">✨ Start Fresh Chat</button>
         </div>
       </div>
 
-      <!-- Activity 2B: Sort Context vs Memory -->
-      <div class="activity-card" id="act-2B">
-        <div class="activity-head">
-          <h3>Sort Context vs. Memory</h3>
+      <!-- Activity 2B: Hallucination Detective -->
+      <div class="card" id="act-2B">
+        <div class="card-head">
+          <h3>Hallucination Detective</h3>
           <span class="status-pill" id="pill-2B">Try me</span>
         </div>
-        <p class="subtext">Tap where each item belongs—instant feedback!</p>
+        <p class="subtext">AI sounds 100% confident even when inventing studies. Solve at least 2 of 3 med-school rounds:</p>
+        <div class="counter-line" id="halCounter">Round 1 / 3 • Solved 0 / 3</div>
 
-        <div id="sorterContainer"></div>
-      </div>
+        <div class="hal-claim-box explanation-text" id="halClaim"></div>
 
-      <div class="chapter-footer">
-        <div class="footer-status-row">
-          <span class="chapter-progress-pill" id="prog-1">0 of 2 activities explored</span>
+        <div class="grid-2">
+          <button class="hal-choice-btn" id="halRealBtn" onclick="answerHal(false)">✅ Real Fact</button>
+          <button class="hal-choice-btn" id="halFakeBtn" onclick="answerHal(true)">🚨 Hallucination</button>
         </div>
-        <div class="footer-nav-row">
-          <button class="btn btn-outline" onclick="requestChapter(0)">← Back</button>
-          <button class="btn btn-sage" onclick="requestChapter(2)">Next Chapter →</button>
-        </div>
+
+        <div class="hal-feedback explanation-text" id="halFeedback"></div>
+        <button class="btn btn-sage" id="halNextBtn" style="display:none;width:100%;margin-top:10px;" onclick="nextHalRound()">Next Round →</button>
       </div>
     </section>
 
     <!-- =======================================================================
-         CHAPTER 3: HALLUCINATIONS & PROMPT GLOW-UP
+         CHAPTER 3: PROMPT GLOW-UP LAB
          ======================================================================= -->
     <section class="chapter" id="chapter-2">
       <div class="hero-card">
-        <span class="eyebrow terra">Chapter 3 • Think Like a Clinician</span>
-        <h2>Hallucinations &amp; Prompt Glow-Up</h2>
-        <p>AI predicts likely next words—so it can invent a fake trial or receptor rule with 100% professor-level confidence.</p>
+        <span class="eyebrow">Chapter 3 • Prompt Craft</span>
+        <h2>Prompt Glow-Up Lab</h2>
+        <p><strong>The Golden Formula:</strong> Role + Context (Med student in Poland, EU guidelines) + Exact Output Format.</p>
       </div>
 
-      <!-- Activity 3A: 3-Round Hallucination Detective -->
-      <div class="activity-card" id="act-3A">
-        <div class="activity-head">
-          <h3>Play all 3 Hallucination Detective rounds</h3>
+      <div class="card" id="act-3A">
+        <div class="card-head">
+          <h3>5-Scenario Prompt Glow-Up Lab</h3>
           <span class="status-pill" id="pill-3A">Try me</span>
         </div>
-        <p class="subtext">Two confident AI statements below—tap the one that is a <strong>hallucination</strong>.</p>
-        <div class="mini-counter" id="halMeta">Round 1 of 3 • Score: 0 / 3</div>
+        <p class="subtext">All 5 scenarios are right here—tap any to compare Before vs. After and copy the exact prompt.</p>
+        <div class="counter-line" id="promptCounter">Explored 1 / 5 — try at least 2</div>
 
-        <div id="halOptions"></div>
-        <div class="hal-fb" id="halFeedback"></div>
+        <!-- 2-Column Wrapping Grid (NO horizontal scroll!) -->
+        <div class="scenario-grid" id="scenarioGrid"></div>
 
-        <button class="btn btn-sage" id="halNextBtn" style="display:none;width:100%;" onclick="nextHal()">Next Round →</button>
-      </div>
+        <div class="compare-stack">
+          <div class="prompt-card before">
+            <div class="prompt-label">Before (Meh Prompt)</div>
+            <div class="prompt-text" id="beforePrompt"></div>
+          </div>
 
-      <!-- Activity 3B: Prompt Glow-Up Gallery -->
-      <div class="activity-card" id="act-3B">
-        <div class="activity-head">
-          <h3>Try at least 2 Prompt Glow-Ups</h3>
-          <span class="status-pill" id="pill-3B">Try me</span>
-        </div>
-        <p class="subtext">Pick a med-school scenario and flip <strong>Bad vs. Good Prompt</strong> to see the 3-part formula in action.</p>
-
-        <div class="pill-strip" id="promptPills"></div>
-
-        <div class="segmented">
-          <button class="seg-btn" id="pBadBtn" onclick="setPromptView(false)">😕 Bad Prompt</button>
-          <button class="seg-btn active-sage" id="pGoodBtn" onclick="setPromptView(true)">✨ Good Prompt</button>
-        </div>
-
-        <div class="prompt-box" id="promptBox">
-          <div id="promptText" style="font-weight:600;margin-bottom:8px;"></div>
-          <div id="promptNote" style="font-size:13px;color:var(--mocha);"></div>
-          <div class="formula-chips" id="formulaChips"></div>
-          <button class="copy-btn" id="copyPromptBtn" onclick="copyPrompt()">📋 Copy Good Prompt</button>
-        </div>
-      </div>
-
-      <div class="chapter-footer">
-        <div class="footer-status-row">
-          <span class="chapter-progress-pill" id="prog-2">0 of 2 activities explored</span>
-        </div>
-        <div class="footer-nav-row">
-          <button class="btn btn-outline" onclick="requestChapter(1)">← Back</button>
-          <button class="btn btn-sage" onclick="requestChapter(3)">Next Chapter →</button>
+          <div class="prompt-card after">
+            <div class="prompt-label">After (Glow-Up Prompt)</div>
+            <div class="prompt-text" id="afterPrompt"></div>
+            <div class="why-line explanation-text" id="whyPrompt"></div>
+            <button class="copy-btn" id="copyScenarioBtn" onclick="copyCurrentScenario(this)">📋 Copy prompt</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         CHAPTER 4: CHATGPT POWER-UP (FREE PLAN)
+         CHAPTER 4: SUPERCHARGING CHATGPT (FREE PLAN)
          ======================================================================= -->
     <section class="chapter" id="chapter-3">
       <div class="hero-card">
-        <span class="eyebrow">Chapter 4 • Zero Overload</span>
-        <h2>ChatGPT Power-Up (Free Plan)</h2>
-        <p>You don't need to pay €20/month to get a pro setup. Just master these 3 free features.</p>
+        <span class="eyebrow">Chapter 4 • Focused &amp; Overload-Free</span>
+        <h2>Supercharging ChatGPT (Free Plan)</h2>
+        <p>You don't need a €20/mo subscription to get a pro study setup. Master these 3 free power-ups.</p>
       </div>
 
-      <!-- Activity 4A: Think Boost Preview -->
-      <div class="activity-card" id="act-4A">
-        <div class="activity-head">
-          <h3>Try the Think Boost preview</h3>
+      <!-- Activity 4A: Interactive Think / Think harder Demo -->
+      <div class="card" id="act-4A">
+        <div class="card-head">
+          <h3>Interactive "Think / Think harder" Demo</h3>
           <span class="status-pill" id="pill-4A">Try me</span>
         </div>
-        <p class="subtext">No manual model picker on Free—but you CAN trigger deeper reasoning for tough clinical questions:</p>
+        <p class="subtext">ChatGPT Free runs <strong>GPT-5.6 Luna</strong> for unlimited chats—and lets you tap the <strong>Think</strong> boost for tricky clinical reasoning.</p>
 
-        <div class="segmented">
-          <button class="seg-btn active-sage" id="devMob" onclick="setDeviceHint('mobile')">📱 Mobile App</button>
-          <button class="seg-btn" id="devDesk" onclick="setDeviceHint('desktop')">💻 Desktop Web</button>
+        <div class="seg-2">
+          <button class="seg-btn active" id="devMobBtn" onclick="setThinkDevice('mobile')">📱 iPhone / Mobile</button>
+          <button class="seg-btn" id="devDeskBtn" onclick="setThinkDevice('desktop')">💻 Desktop Web</button>
         </div>
 
-        <div class="mock-bar">
-          <div class="mock-input" id="mockInputTxt">
-            “Walk me through this mixed metabolic acidosis + respiratory alkalosis ABG step by step...”
+        <div class="mock-chat-bar">
+          <div class="mock-input-box explanation-text" id="thinkPromptPreview">
+            “Walk me through this mixed metabolic acidosis + respiratory alkalosis ABG step-by-step...”
           </div>
-          <div class="mock-actions">
-            <button class="think-pill" id="thinkToggleBtn" onclick="toggleThinkBoost()">
-              💡 Tap + → Think harder
-            </button>
-            <span style="font-size:12px;color:var(--mocha);" id="thinkStatus">Fast mode</span>
+          <div class="mock-bar-foot">
+            <button class="think-btn" id="thinkToggleBtn" onclick="toggleThinkDemo()">💡 Tap + → Think harder</button>
+            <span style="font-size:12px;color:var(--cocoa);font-weight:600;" id="thinkStateLabel">Everyday Fast</span>
           </div>
+        </div>
+
+        <div class="callout amber">
+          <span>⚡</span>
+          <div class="explanation-text"><strong>When NOT to waste it:</strong> Save Think for multi-step physiology or tricky differentials. Keep it OFF for quick definitions or flashcards so you don't hit daily caps.</div>
         </div>
       </div>
 
       <!-- Activity 4B: Custom Instructions vs Memory vs Projects -->
-      <div class="activity-card" id="act-4B">
-        <div class="activity-head">
-          <h3>Explore all 3: Rules vs. Memory vs. Projects</h3>
+      <div class="card" id="act-4B">
+        <div class="card-head">
+          <h3>Custom Instructions vs. Memory vs. Projects</h3>
           <span class="status-pill" id="pill-4B">Try me</span>
         </div>
-        <p class="subtext">Tap all 3 tabs below so you never mix up where your study rules belong.</p>
+        <p class="subtext">Tap through the 3 tabs to see where your rules belong—and grab the ready-to-paste Poland templates.</p>
 
-        <div class="row-tabs">
-          <button class="row-tab active" data-r="0" onclick="selectRuleTab(0)">1. Custom Rules</button>
-          <button class="row-tab" data-r="1" onclick="selectRuleTab(1)">2. Memory</button>
-          <button class="row-tab" data-r="2" onclick="selectRuleTab(2)">3. Projects</button>
+        <div class="grid-3" id="cmpTabs">
+          <button class="tab-3 active seen" data-idx="0" onclick="selectCmpTab(0)">1. Custom<br />Instructions</button>
+          <button class="tab-3" data-idx="1" onclick="selectCmpTab(1)">2. Memory</button>
+          <button class="tab-3" data-idx="2" onclick="selectCmpTab(2)">3. Projects</button>
         </div>
 
-        <div class="row-panel" id="rulePanel"></div>
+        <div class="panel-box" id="cmpPanel"></div>
       </div>
 
-      <!-- Activity 4C: @study Mode Demo -->
-      <div class="activity-card" id="act-4C">
-        <div class="activity-head">
-          <h3>Try the @study Mode demo</h3>
+      <!-- Quick Callout Card: @study Mode -->
+      <div class="card">
+        <div class="card-head">
+          <h3>🎓 Quick Power-Up: <code>@study</code> Mode</h3>
+          <span class="eyebrow">Free Socratic Tutor</span>
+        </div>
+        <p class="subtext explanation-text">Type <code>@study</code> (or tap <strong>+ → Study</strong>) to turn ChatGPT into a quiz coach that asks <strong>one guiding question at a time</strong> instead of spoiling the answer.</p>
+        <div class="template-box" id="studyStarterText">@study Help me master HFrEF vs HFpEF (ESC guidelines) for my med school exam. Ask me one short guiding question at a time, wait for my answer, and only give hints if I get stuck.</div>
+        <button class="copy-btn" onclick="copyTextToClipboard(document.getElementById('studyStarterText').textContent, this, document.getElementById('studyStarterText'))">📋 Copy @study starter</button>
+        <div class="callout terra">
+          <span>📌</span>
+          <div class="explanation-text"><strong>Note:</strong> Works in standard chats—<strong>not</strong> inside Projects or Temporary Chats.</div>
+        </div>
+      </div>
+
+      <!-- Activity 4C: Memory & Privacy Switchboard -->
+      <div class="card" id="act-4C">
+        <div class="card-head">
+          <h3>Memory &amp; Privacy Switchboard</h3>
           <span class="status-pill" id="pill-4C">Try me</span>
         </div>
-        <p class="subtext">Free on web &amp; mobile (<code>@study</code> or <strong>+ → Study</strong>). Flips passive reading into a Socratic tutor.</p>
-
-        <div class="segmented">
-          <button class="seg-btn active-terra" id="studyNormalBtn" onclick="setStudyMode(false)">😴 Regular Chat</button>
-          <button class="seg-btn" id="studyActiveBtn" onclick="setStudyMode(true)">🎓 @study Mode</button>
-        </div>
-
-        <div class="mode-panel" id="studyDemoPanel">
-          <strong>Regular Chat:</strong> Dumps a 4-paragraph lecture on loop diuretics and hypokalemia. Easy to nod along, easy to forget by tomorrow's exam.
-        </div>
-
-        <div class="tip-box terra">
-          <span>⚠️</span>
-          <div><strong>Important tip:</strong> <code>@study</code> works in regular chats—<strong>NOT</strong> inside Projects or Temporary Chats.</div>
-        </div>
-      </div>
-
-      <div class="chapter-footer">
-        <div class="footer-status-row">
-          <span class="chapter-progress-pill" id="prog-3">0 of 3 activities explored</span>
-        </div>
-        <div class="footer-nav-row">
-          <button class="btn btn-outline" onclick="requestChapter(2)">← Back</button>
-          <button class="btn btn-sage" onclick="requestChapter(4)">Next Chapter →</button>
-        </div>
+        <p class="subtext">Flip at least 2 switches to see the ideal med-school privacy setup:</p>
+        <div id="switchboardList"></div>
       </div>
     </section>
 
@@ -1396,843 +1420,857 @@
     <section class="chapter" id="chapter-4">
       <div class="hero-card">
         <span class="eyebrow">Chapter 5 • Poland Edition</span>
-        <h2>Your $0 Med Stack &amp; Vera Health</h2>
-        <p>Pair ChatGPT with two free medical/study tools so you get verified European evidence without paying a zloty.</p>
+        <h2>Your Poland Med Stack &amp; Vera Health</h2>
+        <p><strong>Honest Verdict:</strong> A <strong>$0 Free Stack</strong> (ChatGPT Free + Gemini Notebook Free + Vera Health / CliniAtlas Free) covers 95% of med school in Poland. Paying $20/mo only makes sense during heavy exam blocks if you constantly hit daily limits.</p>
       </div>
 
-      <!-- Activity 5A: Which Tool Right Now? -->
-      <div class="activity-card" id="act-5A">
-        <div class="activity-head">
-          <h3>Try the "Which Tool Right Now?" picker</h3>
+      <!-- Activity 5A: Which Tool Right Now? (2x2 Grid) -->
+      <div class="card" id="act-5A">
+        <div class="card-head">
+          <h3>"Which Tool Right Now?" Picker</h3>
           <span class="status-pill" id="pill-5A">Try me</span>
         </div>
-        <p class="subtext">Tap a study situation to see which free tool wins:</p>
+        <p class="subtext">Tap at least 2 study situations to see which free tool wins:</p>
 
-        <div class="picker-list">
-          <button class="picker-btn active" data-tool="pdfs" onclick="pickTool('pdfs', this)">
-            1. Studying my professor's lecture PDFs &amp; slides
-          </button>
-          <button class="picker-btn" data-tool="drugs" onclick="pickTool('drugs', this)">
-            2. Drug interactions, clinical evidence &amp; EU guidelines
-          </button>
-          <button class="picker-btn" data-tool="recall" onclick="pickTool('recall', this)">
-            3. Active recall, plain explanations &amp; OSCE practice
-          </button>
+        <div class="grid-2" id="toolGrid">
+          <button class="tool-btn active" data-t="pdf" onclick="selectTool('pdf', this)">📄 120-page Lecture PDF</button>
+          <button class="tool-btn" data-t="dose" onclick="selectTool('dose', this)">💊 Dosing / EU Guidelines</button>
+          <button class="tool-btn" data-t="osce" onclick="selectTool('osce', this)">🩺 Active Recall &amp; OSCE</button>
+          <button class="tool-btn" data-t="simple" onclick="selectTool('simple', this)">💡 Quick Concept Simplifier</button>
         </div>
 
-        <div class="verdict-dark" id="toolVerdict"></div>
-
-        <div class="tip-box">
-          <span>💸</span>
-          <div><strong>Free vs. Paid Verdict:</strong> <strong>$0 Free covers 90%+ of med school.</strong> Only consider paying during heavy exam blocks if you constantly hit daily upload or message caps.</div>
-        </div>
+        <div class="verdict-card explanation-text" id="toolVerdictBox"></div>
       </div>
 
-      <!-- Activity 5B: Vera Health Mini-Walkthrough -->
-      <div class="activity-card" id="act-5B">
-        <div class="activity-head">
-          <h3>Try the Vera Health Mini-Walkthrough</h3>
+      <!-- Activity 5B: Interactive Vera Health Walkthrough (3-Col Tabs) -->
+      <div class="card" id="act-5B">
+        <div class="card-head">
+          <h3>Interactive Vera Health Walkthrough</h3>
           <span class="status-pill" id="pill-5B">Try me</span>
         </div>
-        <p class="subtext">Free for verified med students in Poland. Tap the tabs below to see how it works on rounds:</p>
+        <p class="subtext">Free for verified med students in Poland (CE-marked, GDPR). Explore at least 2 tabs below:</p>
 
-        <div class="pill-strip" id="veraTabs">
-          <button class="scenario-pill active" data-v="cite" onclick="setVeraTab('cite', this)">1. Inline Citations</button>
-          <button class="scenario-pill" data-v="drug" onclick="setVeraTab('drug', this)">2. Drug Check</button>
-          <button class="scenario-pill" data-v="calc" onclick="setVeraTab('calc', this)">3. CHA₂DS₂-VASc</button>
+        <div class="grid-3" id="veraTabBar">
+          <button class="tab-3 active seen" data-v="cite" onclick="selectVeraTab('cite', this)">1. Cited<br />Evidence</button>
+          <button class="tab-3" data-v="drug" onclick="selectVeraTab('drug', this)">2. Drug<br />Check</button>
+          <button class="tab-3" data-v="calc" onclick="selectVeraTab('calc', this)">3. Ward<br />Calculator</button>
         </div>
 
-        <!-- Tab 1: Inline Citations -->
-        <div id="vera-cite" class="mode-panel">
-          <p>
-            <strong>ESC Hypertension in Pregnancy:</strong> Oral <strong>labetalol</strong>, <strong>methyldopa</strong>, or ER <strong>nifedipine</strong> are first-line
-            <button class="cite-btn" onclick="showCitation(1, this)">[1]</button>.
-            ACE inhibitors and ARBs are strictly contraindicated due to fetal renal toxicity
-            <button class="cite-btn" onclick="showCitation(2, this)">[2]</button>.
+        <!-- Tab 1: Cited Evidence -->
+        <div id="vera-cite" class="panel-box">
+          <div class="explanation-text">
+            <strong>Example Query:</strong> <span id="veraQuery1">First-line anticoagulation and rate control in newly diagnosed atrial fibrillation per ESC guidelines?</span>
+          </div>
+          <button class="copy-btn" style="margin-bottom:12px;" onclick="copyTextToClipboard(document.getElementById('veraQuery1').textContent, this, document.getElementById('veraQuery1'))">📋 Copy query</button>
+          <p class="explanation-text">
+            Direct oral anticoagulants (DOACs such as apixaban or rivaroxaban) are recommended over vitamin K antagonists for eligible AF patients
+            <button class="cite-chip" onclick="showVeraCitation(1, this)">[1]</button>.
+            Beta-blockers or non-DHP calcium channel blockers are first-line for rate control depending on LVEF
+            <button class="cite-chip" onclick="showVeraCitation(2, this)">[2]</button>.
           </p>
-          <p style="font-size:12.5px;color:var(--mocha);margin-top:8px;">👆 Tap <strong>[1]</strong> or <strong>[2]</strong> to verify the linked guideline.</p>
-          <div id="citeOutput" class="tip-box" style="display:none;margin-top:10px;"></div>
+          <p style="font-size:12.5px;color:var(--cocoa);margin-top:8px;">👆 Tap <strong>[1]</strong> or <strong>[2]</strong> to inspect the linked guideline.</p>
+          <div class="callout" id="veraCiteOut" style="display:none;"></div>
         </div>
 
-        <!-- Tab 2: Drug Interaction Check -->
-        <div id="vera-drug" class="mode-panel" style="display:none;">
-          <div style="font-weight:700;margin-bottom:8px;">💊 Clarithromycin + 💊 Simvastatin</div>
-          <div class="tip-box terra" style="margin-top:0;">
+        <!-- Tab 2: Drug Check -->
+        <div id="vera-drug" class="panel-box" style="display:none;">
+          <div class="explanation-text">
+            <strong>Example Query:</strong> <span id="veraQuery2">Check drug interaction between clarithromycin and simvastatin and suggest a safer macrolide alternative.</span>
+          </div>
+          <button class="copy-btn" style="margin-bottom:12px;" onclick="copyTextToClipboard(document.getElementById('veraQuery2').textContent, this, document.getElementById('veraQuery2'))">📋 Copy query</button>
+          <div class="callout terra" style="margin-top:0;">
             <span>🚨</span>
-            <div>
-              <strong>Major Interaction (Contraindicated):</strong> Clarithromycin inhibits <strong>CYP3A4</strong>, spiking simvastatin levels and risking <strong>rhabdomyolysis</strong>.<br /><br />
-              <strong>Safer Option:</strong> Hold simvastatin during therapy or switch to <strong>azithromycin</strong>.
+            <div class="explanation-text">
+              <strong>Major Interaction (Contraindicated):</strong> Clarithromycin strongly inhibits <strong>CYP3A4</strong>, spiking simvastatin levels and risking <strong>rhabdomyolysis</strong>.<br /><br />
+              <strong>Action:</strong> Pause simvastatin during therapy or switch to <strong>azithromycin</strong>.
             </div>
           </div>
         </div>
 
-        <!-- Tab 3: CHA2DS2-VASc Calculator -->
-        <div id="vera-calc" class="mode-panel" style="display:none;">
-          <p style="font-size:13px;color:var(--mocha);margin-bottom:10px;">Tap patient risk factors for Atrial Fibrillation stroke risk:</p>
-          <div id="calcContainer"></div>
-          <div class="verdict-dark" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <!-- Tab 3: Ward Calculator (CHA2DS2-VASc) -->
+        <div id="vera-calc" class="panel-box" style="display:none;">
+          <p style="font-size:13px;color:var(--cocoa);margin-bottom:10px;">Tap patient risk factors for a live <strong>CHA₂DS₂-VASc</strong> score:</p>
+          <div id="calcList"></div>
+          <div class="verdict-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
             <div>
-              <div style="font-size:11px;text-transform:uppercase;opacity:0.75;">CHA₂DS₂-VASc Guidance</div>
-              <div id="calcAdvice" style="font-size:13px;">Low risk — anticoagulation generally not needed.</div>
+              <div style="font-size:11px;text-transform:uppercase;opacity:0.75;">Anticoagulation Takeaway</div>
+              <div id="calcTakeaway" style="font-size:13px;">Low risk — anticoagulation generally not needed.</div>
             </div>
-            <div id="calcScore" style="font-family:var(--font-serif);font-size:28px;font-weight:700;">0</div>
+            <div id="calcScoreNum" class="serif" style="font-size:28px;font-weight:700;color:#fff;">0</div>
           </div>
         </div>
       </div>
 
-      <div class="chapter-footer">
-        <div class="footer-status-row">
-          <span class="chapter-progress-pill" id="prog-4">0 of 2 activities explored</span>
+      <!-- Pocket Copy Vault (Bonus Card) -->
+      <div class="card">
+        <div class="card-head">
+          <h3>🎒 Pocket Copy Vault</h3>
+          <span class="eyebrow">1-Tap Prompts</span>
         </div>
-        <div class="footer-nav-row">
-          <button class="btn btn-outline" onclick="requestChapter(3)">← Back</button>
-          <button class="btn btn-sage" onclick="requestFinish()">Finish Guide 🎉</button>
+        <p class="subtext">Your 3 most useful copy-and-paste templates in one place:</p>
+
+        <div class="vault-item">
+          <strong style="font-size:14px;">1. Poland Med Student Custom Instructions</strong>
+          <div class="template-box" id="vault1">I am a medical student in Poland.
+- Always use European guidelines (ESC, EMA) and SI units.
+- Keep answers concise with bullet points or compact tables.
+- Explain mechanisms ("why") before clinical takeaways.
+- If unsure of an exact dose or trial name, tell me to verify in Vera Health instead of guessing.</div>
+          <button class="copy-btn" onclick="copyTextToClipboard(document.getElementById('vault1').textContent, this, document.getElementById('vault1'))">📋 Copy template</button>
         </div>
+
+        <div class="vault-item">
+          <strong style="font-size:14px;">2. @study Active Recall Starter</strong>
+          <div class="template-box" id="vault2">@study Quiz me on [TOPIC] at a 3rd-year Polish med school level (EU guidelines). Ask 1 short clinical question at a time, wait for my answer, and explain any gap gently.</div>
+          <button class="copy-btn" onclick="copyTextToClipboard(document.getElementById('vault2').textContent, this, document.getElementById('vault2'))">📋 Copy prompt</button>
+        </div>
+
+        <div class="vault-item" style="margin-bottom:0;">
+          <strong style="font-size:14px;">3. OSCE Examiner Prompt</strong>
+          <div class="template-box" id="vault3">Act as a standardized patient in an OSCE station with acute chest pain. Give me ONLY the triage vitals and 1 sentence of chief complaint. Hide the diagnosis, let me ask history/exam questions, then grade me with a short OSCE rubric at the end.</div>
+          <button class="copy-btn" onclick="copyTextToClipboard(document.getElementById('vault3').textContent, this, document.getElementById('vault3'))">📋 Copy prompt</button>
+        </div>
+
+        <div class="callout amber">
+          <span>📱</span>
+          <div class="explanation-text"><strong>iPhone tip:</strong> Tap Safari's <strong>Share</strong> button → <strong>Add to Home Screen</strong> to keep this as a pocket guide.</div>
+        </div>
+      </div>
+
+      <div class="footer-reset-row">
+        <button class="reset-link" onclick="resetAllProgress()">Reset progress</button>
       </div>
     </section>
 
   </main>
 
   <!-- =========================================================================
-       WARM EXPLORATION WARNING MODAL / BOTTOM-SHEET
+       STICKY BOTTOM CHAPTER NAVIGATION (SAFE-AREA AWARE)
        ========================================================================= -->
-  <div class="modal-backdrop" id="warnModal" role="dialog" aria-modal="true" aria-labelledby="warnTitle">
-    <div class="modal-sheet">
-      <h3 id="warnTitle">Wait — you haven't explored everything here yet!</h3>
-      <p style="font-size:14px;color:var(--mocha);">You still have a quick interactive bit left in this chapter:</p>
-      <ul class="missed-list" id="missedList"></ul>
-      <div class="modal-actions">
-        <button class="btn btn-terra" id="takeMeBtn" onclick="scrollToFirstMissed()">Take me to what I missed</button>
-        <button class="btn-ghost" id="continueAnywayBtn" onclick="continueAnyway()">Continue anyway →</button>
-      </div>
+  <footer class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="btn btn-outline" id="prevBtn" onclick="goPrev()">← Back</button>
+      <button class="btn btn-sage" id="nextBtn" onclick="goNext()">Next Chapter →</button>
     </div>
-  </div>
+  </footer>
 
   <!-- =========================================================================
-       CELEBRATORY COMPLETION MODAL
+       SKIP-WARNING iOS BOTTOM SHEET
        ========================================================================= -->
-  <div class="modal-backdrop" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
-    <div class="modal-sheet">
-      <span class="eyebrow" style="margin-bottom:8px;">Guide Complete 🎉</span>
-      <h3 id="finishTitle">You're Ready for Smarter Med School Studying!</h3>
-      <p style="font-size:14px;color:var(--mocha);margin:8px 0 14px;">Here is your complete <strong>$0 Poland Med Stack</strong> to keep in your pocket:</p>
-      <ul class="missed-list" style="margin-top:0;">
-        <li style="background:var(--sage-tint);border-color:var(--sage-border);">📄 <strong>Gemini Notebook (Free):</strong> Strictly grounded in your lecture PDFs.</li>
-        <li style="background:var(--sage-tint);border-color:var(--sage-border);">🩺 <strong>Vera Health / CliniAtlas (Free):</strong> Verified EU guidelines, dosing &amp; drug checks.</li>
-        <li style="background:var(--sage-tint);border-color:var(--sage-border);">💬 <strong>ChatGPT Free:</strong> Custom Instructions + <code>@study</code> Mode + fresh chats per topic.</li>
-      </ul>
-      <div class="modal-actions">
-        <button class="btn btn-sage" onclick="closeFinishModal(true)">Back to Chapter 1 ↻</button>
-        <button class="btn-ghost" onclick="closeFinishModal(false)">Stay on this page</button>
+  <div class="sheet-backdrop" id="warnSheet" role="dialog" aria-modal="true" aria-labelledby="warnTitle">
+    <div class="bottom-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h3 id="warnTitle" style="font-size:20px;margin-bottom:6px;">Wait — you haven't tried everything yet!</h3>
+      <p style="font-size:14px;color:var(--cocoa);">You still have a quick interactive bit left in this chapter:</p>
+      <ul class="sheet-list" id="missedList"></ul>
+      <div class="sheet-actions">
+        <button class="btn btn-amber" onclick="scrollToMissed()">Take me to what I missed</button>
+        <button class="btn-ghost" onclick="continueAnyway()">Continue anyway →</button>
       </div>
     </div>
   </div>
 
   <script>
     /* =========================================================================
-       1. EXPLORATION STATE & CHAPTER METADATA
+       1. STATE, PERSISTENCE & CHAPTER METADATA
        ========================================================================= */
-    let currentChapter = 0;
-    let pendingTarget = null; // chapter index or 'finish'
-
-    const chapterActivities = {
-      0: [
-        { id: '1A', label: 'Flip all 4 concept cards' },
-        { id: '1B', label: 'Test Fast vs. Deep Thinker' }
-      ],
+    const STORAGE_KEY = 'med_ai_guide_v3_state';
+    const CHAPTER_ACTS = {
+      0: [{ id: '1A', label: 'Flip at least 2 of 4 Study Cards' }],
       1: [
-        { id: '2A', label: 'Run the Goldfish Desk simulator (4+ turns)' },
-        { id: '2B', label: 'Sort all 3 Context vs. Memory cards' }
+        { id: '2A', label: 'Add at least 3 turns in the Goldfish Desk Simulator' },
+        { id: '2B', label: 'Solve at least 2 of 3 Hallucination Detective rounds' }
       ],
-      2: [
-        { id: '3A', label: 'Play all 3 Hallucination Detective rounds' },
-        { id: '3B', label: 'Try at least 2 Prompt Glow-Ups' }
-      ],
+      2: [{ id: '3A', label: 'Explore at least 2 of 5 Prompt Glow-Up scenarios' }],
       3: [
-        { id: '4A', label: 'Try the Think Boost preview' },
-        { id: '4B', label: 'Explore all 3: Rules vs. Memory vs. Projects' },
-        { id: '4C', label: 'Try the @study Mode demo' }
+        { id: '4A', label: 'Try the "Think / Think harder" toggle' },
+        { id: '4B', label: 'Tap through Custom Instructions, Memory & Projects' },
+        { id: '4C', label: 'Flip at least 2 Privacy Switchboard toggles' }
       ],
       4: [
-        { id: '5A', label: 'Try the "Which Tool Right Now?" picker' },
-        { id: '5B', label: 'Try the Vera Health Mini-Walkthrough' }
+        { id: '5A', label: 'Try at least 2 situations in "Which Tool Right Now?"' },
+        { id: '5B', label: 'Explore at least 2 tabs in the Vera Health Walkthrough' }
       ]
     };
 
-    const explored = {};
+    let state = {
+      chapter: 0,
+      explored: {}
+    };
+    let pendingTarget = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.chapter === 'number' && parsed.chapter >= 0 && parsed.chapter <= 4) {
+            state.chapter = parsed.chapter;
+          }
+          if (parsed.explored && typeof parsed.explored === 'object') {
+            state.explored = parsed.explored;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
 
     function markExplored(actId) {
-      if (explored[actId]) return;
-      explored[actId] = true;
-
-      const pill = document.getElementById('pill-' + actId);
-      const card = document.getElementById('act-' + actId);
-      if (pill) {
-        pill.textContent = '✓ Explored';
-        pill.classList.add('done');
-      }
-      if (card) {
-        card.classList.add('explored');
-      }
-      updateAllProgressUI();
+      if (state.explored[actId]) return;
+      state.explored[actId] = true;
+      saveState();
+      syncExplorationUI();
     }
 
-    function getUnexplored(chIdx) {
-      return chapterActivities[chIdx].filter((item) => !explored[item.id]);
+    function syncExplorationUI() {
+      Object.keys(CHAPTER_ACTS).forEach((chKey) => {
+        const chIdx = Number(chKey);
+        const acts = CHAPTER_ACTS[chIdx];
+        let allDone = true;
+
+        acts.forEach((a) => {
+          const isDone = !!state.explored[a.id];
+          if (!isDone) allDone = false;
+          const pill = document.getElementById('pill-' + a.id);
+          const card = document.getElementById('act-' + a.id);
+          if (pill) {
+            pill.textContent = isDone ? '✓ Explored' : 'Try me';
+            pill.classList.toggle('done', isDone);
+          }
+          if (card) {
+            card.classList.toggle('explored', isDone);
+          }
+        });
+
+        const stepBtn = document.querySelector(`.step-btn[data-ch="${chIdx}"]`);
+        if (stepBtn) {
+          stepBtn.classList.toggle('done', allDone);
+          const numEl = stepBtn.querySelector('.step-num');
+          if (numEl) numEl.textContent = allDone ? `✓ Ch ${chIdx + 1}` : `Ch ${chIdx + 1}`;
+        }
+      });
     }
 
-    function updateAllProgressUI() {
-      for (let i = 0; i < 5; i++) {
-        const list = chapterActivities[i];
-        const doneCount = list.filter((a) => explored[a.id]).length;
-        const allDone = doneCount === list.length;
-
-        const progEl = document.getElementById('prog-' + i);
-        if (progEl) {
-          progEl.textContent = allDone
-            ? 'All explored ✓'
-            : `${doneCount} of ${list.length} activities explored`;
-          progEl.classList.toggle('all-done', allDone);
-        }
-
-        const navPill = document.querySelector(`.nav-pill[data-ch="${i}"]`);
-        if (navPill) {
-          navPill.classList.toggle('completed', allDone);
-          const baseLabels = ['1. Basics', '2. Goldfish Desk', '3. Fakes & Prompts', '4. ChatGPT Free', '5. Poland Stack'];
-          navPill.textContent = allDone ? `✓ ${baseLabels[i]}` : baseLabels[i];
-        }
-      }
+    function resetAllProgress() {
+      state = { chapter: 0, explored: {} };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      flippedCards.clear();
+      document.querySelectorAll('.flip-card').forEach((c) => {
+        c.classList.remove('flipped');
+        const body = c.querySelector('.flashcard-body');
+        body.textContent = body.dataset.front;
+        c.querySelector('.flip-hint').textContent = 'Flip ↻';
+      });
+      document.getElementById('fcCounter').textContent = 'Flipped 0 / 4 — try at least 2';
+      resetDesk();
+      syncExplorationUI();
+      switchChapter(0);
     }
 
     /* =========================================================================
-       2. NAVIGATION & EXPLORATION WARNING MODAL
+       2. ROCK-SOLID iOS SAFARI CLIPBOARD HELPER
        ========================================================================= */
-    function switchChapterNow(idx) {
-      currentChapter = idx;
+    const copyTimers = new WeakMap();
+
+    function copyTextToClipboard(text, btnEl, sourceEl) {
+      if (!btnEl) return;
+      if (!btnEl.dataset.defaultLabel) {
+        btnEl.dataset.defaultLabel = btnEl.textContent;
+      }
+
+      const resetAfterDelay = () => {
+        const prev = copyTimers.get(btnEl);
+        if (prev) clearTimeout(prev);
+        const t = setTimeout(() => {
+          btnEl.classList.remove('copied', 'fallback');
+          btnEl.textContent = btnEl.dataset.defaultLabel;
+        }, 2000);
+        copyTimers.set(btnEl, t);
+      };
+
+      const onSuccess = () => {
+        btnEl.classList.remove('fallback');
+        btnEl.classList.add('copied');
+        btnEl.textContent = '✓ Copied!';
+        resetAfterDelay();
+      };
+
+      const onTotalFailure = () => {
+        if (sourceEl && window.getSelection) {
+          try {
+            const range = document.createRange();
+            range.selectNodeContents(sourceEl);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          } catch (e) {}
+        }
+        btnEl.classList.remove('copied');
+        btnEl.classList.add('fallback');
+        btnEl.textContent = 'Select & Copy';
+        resetAfterDelay();
+      };
+
+      const execFallback = () => {
+        let ok = false;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.readOnly = true;
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '-9999px';
+          ta.style.fontSize = '16px';
+          ta.style.opacity = '0.01';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.setSelectionRange(0, 99999);
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {
+          ok = false;
+        }
+        if (ok) onSuccess();
+        else onTotalFailure();
+      };
+
+      // Synchronous call first inside click gesture for iOS Safari
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          navigator.clipboard.writeText(text).then(onSuccess, execFallback);
+          return;
+        } catch (e) {
+          execFallback();
+          return;
+        }
+      }
+      execFallback();
+    }
+
+    /* =========================================================================
+       3. NAVIGATION & SKIP-WARNING BOTTOM SHEET
+       ========================================================================= */
+    function switchChapter(idx) {
+      state.chapter = idx;
+      saveState();
+
       document.querySelectorAll('.chapter').forEach((el, i) => {
         el.classList.toggle('active', i === idx);
       });
-      document.querySelectorAll('.nav-pill').forEach((btn, i) => {
+      document.querySelectorAll('.step-btn').forEach((btn, i) => {
         btn.classList.toggle('active', i === idx);
       });
-      document.getElementById('topCounter').textContent = `${idx + 1} / 5`;
+      document.getElementById('topCounter').textContent = `Ch ${idx + 1} / 5`;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      prevBtn.disabled = idx === 0;
+      prevBtn.style.opacity = idx === 0 ? '0.4' : '1';
+      nextBtn.textContent = idx < 4 ? 'Next Chapter →' : 'Back to Ch 1 ↻';
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function requestChapter(targetIdx) {
-      if (targetIdx === currentChapter) return;
-      // Going backwards ALWAYS works immediately with no warning
-      if (targetIdx < currentChapter) {
-        switchChapterNow(targetIdx);
-        return;
-      }
-      // Going forward: check if current chapter has untouched activities
-      const missed = getUnexplored(currentChapter);
-      if (missed.length > 0) {
-        openWarningModal(missed, targetIdx);
+    function requestForward(targetIdx) {
+      const missed = CHAPTER_ACTS[state.chapter].filter((a) => !state.explored[a.id]);
+      if (missed.length > 0 && state.chapter < 4) {
+        pendingTarget = targetIdx;
+        document.getElementById('missedList').innerHTML = missed
+          .map((m) => `<li>• ${m.label}</li>`)
+          .join('');
+        document.getElementById('warnSheet').classList.add('open');
       } else {
-        switchChapterNow(targetIdx);
+        switchChapter(targetIdx);
       }
     }
 
-    function requestFinish() {
-      const missed = getUnexplored(4);
-      if (missed.length > 0) {
-        openWarningModal(missed, 'finish');
-      } else {
-        document.getElementById('finishModal').classList.add('open');
-      }
+    function goPrev() {
+      if (state.chapter > 0) switchChapter(state.chapter - 1);
     }
 
-    function openWarningModal(missedItems, target) {
-      pendingTarget = target;
-      const ul = document.getElementById('missedList');
-      ul.innerHTML = missedItems.map((item) => `<li>• ${item.label}</li>`).join('');
-      document.getElementById('warnModal').classList.add('open');
+    function goNext() {
+      if (state.chapter < 4) requestForward(state.chapter + 1);
+      else switchChapter(0);
     }
 
-    function closeWarningModal() {
-      document.getElementById('warnModal').classList.remove('open');
-    }
-
-    function scrollToFirstMissed() {
-      const missed = getUnexplored(currentChapter);
-      closeWarningModal();
-      if (missed.length === 0) return;
-      const targetEl = document.getElementById('act-' + missed[0].id);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        targetEl.classList.remove('pulse-highlight');
-        void targetEl.offsetWidth; // trigger reflow to restart animation
-        targetEl.classList.add('pulse-highlight');
-        setTimeout(() => targetEl.classList.remove('pulse-highlight'), 2000);
+    function scrollToMissed() {
+      document.getElementById('warnSheet').classList.remove('open');
+      const missed = CHAPTER_ACTS[state.chapter].filter((a) => !state.explored[a.id]);
+      if (!missed.length) return;
+      const el = document.getElementById('act-' + missed[0].id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('amber-pulse');
+        void el.offsetWidth;
+        el.classList.add('amber-pulse');
+        setTimeout(() => el.classList.remove('amber-pulse'), 1900);
       }
     }
 
     function continueAnyway() {
-      closeWarningModal();
-      if (pendingTarget === 'finish') {
-        document.getElementById('finishModal').classList.add('open');
-      } else if (typeof pendingTarget === 'number') {
-        switchChapterNow(pendingTarget);
-      }
+      document.getElementById('warnSheet').classList.remove('open');
+      if (typeof pendingTarget === 'number') switchChapter(pendingTarget);
     }
 
-    function closeFinishModal(restart) {
-      document.getElementById('finishModal').classList.remove('open');
-      if (restart) switchChapterNow(0);
-    }
-
-    // Wire top nav pills
-    document.querySelectorAll('#topNav .nav-pill').forEach((btn) => {
-      btn.addEventListener('click', () => requestChapter(Number(btn.dataset.ch)));
+    document.querySelectorAll('.step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.dataset.ch);
+        if (target === state.chapter) return;
+        if (target < state.chapter) switchChapter(target);
+        else requestForward(target);
+      });
     });
 
     /* =========================================================================
-       3. SAFE CLIPBOARD HELPER (execCommand fallback, zero alert())
+       4. CHAPTER 1: TAP-TO-FLIP CARDS
        ========================================================================= */
-    function copySafe(text, btnEl, defaultText) {
-      function showCopied() {
-        btnEl.classList.add('copied');
-        btnEl.textContent = '✓ Copied!';
-        setTimeout(() => {
-          btnEl.classList.remove('copied');
-          btnEl.textContent = defaultText;
-        }, 2000);
-      }
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      showCopied();
-    }
+    const flippedCards = new Set();
 
-    /* =========================================================================
-       4. CHAPTER 1 LOGIC (1A Flashcards, 1B Fast vs Deep)
-       ========================================================================= */
-    const flippedSet = new Set();
+    function handleFlipCard(cardEl) {
+      // Do not flip if user is highlighting text to copy
+      if (window.getSelection && window.getSelection().toString().length > 0) return;
 
-    function flipCard(btn) {
-      const idx = btn.dataset.fc;
-      const isFlipped = btn.classList.toggle('flipped');
-      const body = btn.querySelector('.fc-body');
-      const tag = btn.querySelector('.fc-tag');
+      const idx = cardEl.dataset.fc;
+      const isFlipped = cardEl.classList.toggle('flipped');
+      const body = cardEl.querySelector('.flashcard-body');
+      const hint = cardEl.querySelector('.flip-hint');
       body.textContent = isFlipped ? body.dataset.back : body.dataset.front;
-      tag.textContent = isFlipped ? 'Flipped ✓' : 'Tap ↻';
+      hint.textContent = isFlipped ? 'Flipped ✓' : 'Flip ↻';
 
-      flippedSet.add(idx);
-      document.getElementById('fcCounter').textContent = `${flippedSet.size} of 4 flipped`;
-      if (flippedSet.size === 4) markExplored('1A');
-    }
-
-    function setThinkCompare(mode) {
-      const fastBtn = document.getElementById('modeFastBtn');
-      const deepBtn = document.getElementById('modeDeepBtn');
-      const panel = document.getElementById('modeComparePanel');
-
-      fastBtn.className = `seg-btn ${mode === 'fast' ? 'active-sage' : ''}`;
-      deepBtn.className = `seg-btn ${mode === 'deep' ? 'active-sage' : ''}`;
-
-      if (mode === 'fast') {
-        panel.innerHTML = '<strong>Everyday Fast Mode:</strong> Instant replies. Best for quick definitions, Polish/English medical terms, flashcards, and summarizing short lecture paragraphs.';
-      } else {
-        panel.innerHTML = '<strong>Think / Reasoning Mode:</strong> Pauses a few seconds to check its own logic. Best for differential diagnosis puzzles, acid-base ABGs, and multi-step pharmacology pathways.';
-        markExplored('1B');
-      }
+      flippedCards.add(idx);
+      document.getElementById('fcCounter').textContent = `Flipped ${flippedCards.size} / 4 — try at least 2`;
+      if (flippedCards.size >= 2) markExplored('1A');
     }
 
     /* =========================================================================
-       5. CHAPTER 2 LOGIC (2A 10-Turn Goldfish Desk, 2B Context vs Memory)
+       5. CHAPTER 2: GOLDFISH DESK & HALLUCINATION DETECTIVE
        ========================================================================= */
-    const deskTurns = [
-      { tok: 4.5, pct: 17, label: '#1 Beta-blockers', sharp: '98% Sharp', reply: 'Crisp table of β1 vs β2 blockers using EU drug names.' },
-      { tok: 7.2, pct: 27, label: '#2 HFrEF 4 pillars', sharp: '95% Sharp', reply: 'Lists all 4 ESC pillars cleanly in short bullets.' },
-      { tok: 10.1, pct: 37, label: '#3 Renal: Nephrotic', sharp: '90% Sharp', reply: 'Solid summary, though every send now re-sends Cardio too.' },
-      { tok: 13.0, pct: 48, label: '#4 Loop diuretics', sharp: '84% Sharp', reply: 'Accurate, starting to get slightly wordier.' },
-      { tok: 15.8, pct: 59, label: '#5 Antibiotics switch', sharp: '76% Sharp', reply: 'Desk is getting crowded—3 subjects mixed together.' },
-      { tok: 18.5, pct: 69, label: '#6 Polish ECG terms', sharp: '66% Sharp', reply: 'Earlier "short bullets" rule is starting to fade.' },
-      { tok: 21.0, pct: 78, label: '#7 Messy lecture paste', sharp: '54% Foggy', reply: 'Middle details blur; mixes in US-only drug names.' },
-      { tok: 23.4, pct: 87, label: '#8 Callback to Turn 1', sharp: '42% Foggy', reply: 'Forgets your ESC guideline rule and repeats itself.' },
-      { tok: 25.5, pct: 94, label: '#9 Quick viva quiz', sharp: '30% Overloaded', reply: 'Dumps 8 random questions instead of 1 at a time.' },
-      { tok: 27.0, pct: 100, label: '#10 27K Limit Full!', sharp: '20% Overflow', reply: 'Turn 1 rules fell off the desk! Hit "Start Fresh Chat" now.' }
+    const DESK_STEPS = [
+      { tok: 4.4, pct: 16, tag: '#1 Cardio: Beta-blockers', zone: 'Fresh Desk', color: 'var(--sage)', reply: 'Crisp β1 vs β2 comparison using EU drug names.' },
+      { tok: 7.0, pct: 26, tag: '#2 HFrEF 4 pillars', zone: 'Fresh Desk', color: 'var(--sage)', reply: 'Lists all 4 ESC pillars cleanly in short bullets.' },
+      { tok: 9.8, pct: 36, tag: '#3 ECG murmur notes', zone: 'Filling Up', color: 'var(--sage)', reply: 'Still sharp, though every send re-reads Turns 1–3.' },
+      { tok: 12.6, pct: 47, tag: '#4 Quick pasta recipe', zone: 'Getting Messy', color: 'var(--amber)', reply: 'Random topic added to the same desk—context starts diluting.' },
+      { tok: 15.5, pct: 57, tag: '#5 Back to Pharm: ACEi', zone: 'Getting Messy', color: 'var(--amber)', reply: 'Noticeably wordier; starts drifting from your bullet rule.' },
+      { tok: 18.2, pct: 67, tag: '#6 Pasted 4-page notes', zone: 'Crowded Desk', color: 'var(--amber)', reply: 'Middle details blur as the 27K desk fills up.' },
+      { tok: 20.9, pct: 77, tag: '#7 Antibiotics switch', zone: 'Brain Fog Zone', color: 'var(--terra)', reply: 'Mixes in US-only drug names; forgets your ESC guideline rule.' },
+      { tok: 23.2, pct: 86, tag: '#8 Callback to Turn 1', zone: 'Brain Fog Zone', color: 'var(--terra)', reply: 'Repeats itself and confuses cardioselective beta-blockers.' },
+      { tok: 25.4, pct: 94, tag: '#9 Quick viva quiz', zone: 'Brain Fog Zone', color: 'var(--terra)', reply: 'Ignores "1 question at a time" and dumps 8 random questions.' },
+      { tok: 27.0, pct: 100, tag: '#10 27K Limit Full!', zone: 'Desk Overflow!', color: 'var(--terra)', reply: 'Turn 1 rules pushed off the desk! Tap "Start Fresh Chat" now.' }
     ];
+    let deskTurn = 0;
 
-    let deskCount = 0;
-
-    function sendDeskTurn() {
-      if (deskCount >= 10) return;
-      deskCount++;
+    function addDeskTurn() {
+      if (deskTurn >= 10) return;
+      deskTurn++;
       renderDesk();
-      if (deskCount >= 4) markExplored('2A');
+      if (deskTurn >= 3) markExplored('2A');
     }
 
     function resetDesk() {
-      if (deskCount >= 2) markExplored('2A');
-      deskCount = 0;
+      deskTurn = 0;
       renderDesk();
     }
 
     function renderDesk() {
       const turnTxt = document.getElementById('deskTurnTxt');
-      const healthTxt = document.getElementById('deskHealthTxt');
-      const bar = document.getElementById('deskBar');
-      const pinned = document.getElementById('pinnedRule');
-      const area = document.getElementById('deskNotesArea');
-      const reply = document.getElementById('deskReplyBox');
-      const sendBtn = document.getElementById('deskSendBtn');
+      const zoneTxt = document.getElementById('deskZoneTxt');
+      const fill = document.getElementById('deskFill');
+      const pinned = document.getElementById('deskPinned');
+      const tags = document.getElementById('deskTags');
+      const reply = document.getElementById('deskReply');
+      const btn = document.getElementById('deskAddBtn');
 
-      if (deskCount === 0) {
-        turnTxt.textContent = 'Turn 0 / 10 • 2.5K / 27K tokens';
-        healthTxt.textContent = '100% Sharp';
-        healthTxt.style.color = 'var(--sage)';
-        bar.style.width = '10%';
-        bar.style.background = 'var(--sage)';
-        pinned.className = 'desk-note pinned';
-        area.innerHTML = '<span class="desk-note" style="color:var(--mocha);">Clean desk — tap below to send your first message!</span>';
-        reply.innerHTML = '<strong>AI Sharpness:</strong> Fresh desk! Your rules are crystal clear.';
-        sendBtn.disabled = false;
-        sendBtn.textContent = '+ Send Message';
+      if (deskTurn === 0) {
+        turnTxt.textContent = 'Turn 0 / 10 • 2.2K / 27K tokens';
+        zoneTxt.textContent = 'Fresh Desk';
+        zoneTxt.style.color = 'var(--sage)';
+        fill.style.width = '8%';
+        fill.style.background = 'var(--sage)';
+        pinned.className = 'desk-chip pinned';
+        tags.innerHTML = '<span class="desk-chip" style="color:var(--cocoa);">Clean desk! Tap below to start a study chat.</span>';
+        reply.innerHTML = '<strong>AI Sharpness:</strong> 100% sharp—your Turn 1 rules are front and center.';
+        btn.disabled = false;
+        btn.textContent = '+ Send Follow-up';
         return;
       }
 
-      const d = deskTurns[deskCount - 1];
-      turnTxt.textContent = `Turn ${deskCount} / 10 • ${d.tok.toFixed(1)}K / 27K tokens`;
-      healthTxt.textContent = d.sharp;
-      bar.style.width = `${d.pct}%`;
+      const s = DESK_STEPS[deskTurn - 1];
+      turnTxt.textContent = `Turn ${deskTurn} / 10 • ${s.tok.toFixed(1)}K / 27K tokens`;
+      zoneTxt.textContent = s.zone;
+      zoneTxt.style.color = s.color;
+      fill.style.width = `${s.pct}%`;
+      fill.style.background = s.color;
 
-      if (deskCount >= 8) {
-        healthTxt.style.color = 'var(--terra)';
-        bar.style.background = 'var(--terra)';
-        pinned.className = 'desk-note pinned dropped';
-      } else if (deskCount >= 6) {
-        healthTxt.style.color = 'var(--terra)';
-        bar.style.background = 'var(--terra)';
-        pinned.className = 'desk-note pinned fading';
-      } else {
-        healthTxt.style.color = 'var(--sage)';
-        bar.style.background = 'var(--sage)';
-        pinned.className = 'desk-note pinned';
-      }
-
-      area.innerHTML = deskTurns
-        .slice(0, deskCount)
-        .map((item, i) => {
-          let cls = 'desk-note';
-          if (deskCount >= 7 && i < deskCount - 5) cls += ' fading';
-          return `<span class="${cls}">${item.label}</span>`;
-        })
+      pinned.className = deskTurn >= 8 ? 'desk-chip pinned foggy' : deskTurn >= 6 ? 'desk-chip pinned fading' : 'desk-chip pinned';
+      tags.innerHTML = DESK_STEPS.slice(0, deskTurn)
+        .map((item, i) => `<span class="desk-chip ${deskTurn >= 7 && i < deskTurn - 4 ? 'fading' : ''}">${item.tag}</span>`)
         .join('');
-
-      reply.innerHTML = `<strong>AI Sharpness:</strong> ${d.reply}`;
-      sendBtn.disabled = deskCount >= 10;
-      sendBtn.textContent = deskCount >= 10 ? 'Desk Full (10 / 10)' : `+ Send Message (Turn ${deskCount + 1})`;
+      reply.innerHTML = `<strong>AI Sharpness:</strong> ${s.reply}`;
+      btn.disabled = deskTurn >= 10;
+      btn.textContent = deskTurn >= 10 ? 'Desk Full (10 / 10)' : `+ Send Follow-up (Turn ${deskTurn + 1})`;
     }
 
-    // 2B: Context vs Memory Sorter
-    const sortData = [
-      { q: '“I pasted 3 pages of today’s Renal lecture slides to make a quiz.”', ans: 'context', fb: 'Correct! Pasted lecture notes live in Context (this chat only).' },
-      { q: '“I am a 3rd-year med student in Poland and prefer EU guidelines.”', ans: 'memory', fb: 'Spot on! Standing preferences belong in Memory / Custom Instructions.' },
-      { q: '“The 5 follow-up questions I just asked about furosemide.”', ans: 'context', fb: 'Yes! Your back-and-forth turns are Context—cleared when you open a New Chat.' }
-    ];
-    const sortedSet = new Set();
-
-    function initSorter() {
-      const box = document.getElementById('sorterContainer');
-      box.innerHTML = sortData.map((item, i) => `
-        <div class="sort-item">
-          <div class="sort-q">${i + 1}. ${item.q}</div>
-          <div class="sort-btns">
-            <button class="sort-btn" onclick="answerSort(${i}, 'context', this)">📄 Context (This chat)</button>
-            <button class="sort-btn" onclick="answerSort(${i}, 'memory', this)">📌 Memory (Saved)</button>
-          </div>
-          <div class="sort-fb" id="sort-fb-${i}"></div>
-        </div>
-      `).join('');
-    }
-
-    function answerSort(idx, pick, btnEl) {
-      const item = sortData[idx];
-      const parent = btnEl.parentElement;
-      parent.querySelectorAll('.sort-btn').forEach((b) => {
-        b.classList.remove('correct', 'wrong');
-      });
-      const ok = pick === item.ans;
-      btnEl.classList.add(ok ? 'correct' : 'wrong');
-
-      const fb = document.getElementById('sort-fb-' + idx);
-      fb.className = 'sort-fb show';
-      fb.innerHTML = ok ? `<strong>Nice!</strong> ${item.fb}` : `<strong>Close!</strong> ${item.fb}`;
-
-      sortedSet.add(idx);
-      if (sortedSet.size === sortData.length) markExplored('2B');
-    }
-
-    /* =========================================================================
-       6. CHAPTER 3 LOGIC (3A Hallucination Detective, 3B Prompt Glow-Up)
-       ========================================================================= */
-    const halRounds = [
+    // Hallucination Detective
+    const HAL_ROUNDS = [
       {
-        opts: [
-          { text: '“The 2024 ESC guidelines kept ≥140/90 mmHg as the office threshold for diagnosing hypertension.”', fake: false },
-          { text: '“According to the 2023 EURO-CARDIO-9 Trial in NEJM, dual ACEi + ARB therapy is now first-line for uncomplicated hypertension.”', fake: true }
-        ],
-        why: 'AI invented a plausible-sounding NEJM trial name ("EURO-CARDIO-9") AND gave dangerous advice—combining ACEi + ARB is contraindicated due to hyperkalemia and AKI.'
+        claim: '“According to the 2024 EURO-HEART-9 Trial in NEJM, combining an ACE inhibitor with an ARB is now first-line for uncomplicated hypertension.”',
+        isFake: true,
+        fb: 'Hallucination! "EURO-HEART-9" is completely invented—and combining ACEi + ARB is contraindicated due to hyperkalemia and acute kidney injury.'
       },
       {
-        opts: [
-          { text: '“Propranolol is the safest β1-selective beta-blocker for severe asthmatics because it dilates bronchioles.”', fake: true },
-          { text: '“ACE inhibitors can cause a persistent dry cough because they also block the breakdown of bradykinin.”', fake: false }
-        ],
-        why: 'Classic receptor flip! Propranolol is non-selective and blocks β2 receptors, which can trigger dangerous bronchospasm in asthma.'
+        claim: '“Propranolol is the safest β1-selective beta-blocker for severe asthmatics because it selectively dilates bronchioles at low doses.”',
+        isFake: true,
+        fb: 'Hallucination! Propranolol is non-selective and blocks β2 receptors, which can trigger dangerous bronchospasm in asthma.'
       },
       {
-        opts: [
-          { text: '“Nephrotic syndrome is defined by heavy proteinuria (>3.5 g/day), hypoalbuminemia, and edema.”', fake: false },
-          { text: '“In classic nephrotic syndrome, hyperalbuminemia causes severe dehydration and protects against blood clots.”', fake: true }
-        ],
-        why: 'Opposite of reality! Nephrotic syndrome causes HYPOalbuminemia (protein lost in urine) and a hypercoagulable state (loss of antithrombin III).'
+        claim: '“ACE inhibitors can cause a persistent dry cough because they also inhibit the breakdown of bradykinin in the lungs.”',
+        isFake: false,
+        fb: 'Real fact! Classic pharmacology mechanism—switching to an ARB usually resolves the bradykinin-mediated cough.'
       }
     ];
-
     let halIdx = 0;
-    let halScore = 0;
-    const halDoneSet = new Set();
+    const halSolved = new Set();
 
     function renderHal() {
-      const r = halRounds[halIdx];
-      document.getElementById('halMeta').textContent = `Round ${halIdx + 1} of 3 • Score: ${halScore} / 3`;
-      document.getElementById('halFeedback').className = 'hal-fb';
+      const r = HAL_ROUNDS[halIdx];
+      document.getElementById('halCounter').textContent = `Round ${halIdx + 1} / 3 • Solved ${halSolved.size} / 3`;
+      document.getElementById('halClaim').textContent = r.claim;
+      document.getElementById('halFeedback').className = 'hal-feedback explanation-text';
       document.getElementById('halNextBtn').style.display = 'none';
-
-      const container = document.getElementById('halOptions');
-      container.innerHTML = r.opts.map((o, i) => `
-        <button class="hal-option" onclick="pickHal(${i})">${o.text}</button>
-      `).join('');
+      ['halRealBtn', 'halFakeBtn'].forEach((id) => {
+        const b = document.getElementById(id);
+        b.disabled = false;
+        b.className = 'hal-choice-btn';
+      });
     }
 
-    function pickHal(choiceIdx) {
-      const r = halRounds[halIdx];
-      const btns = document.querySelectorAll('#halOptions .hal-option');
-      btns.forEach((b, i) => {
-        b.disabled = true;
-        b.classList.add(r.opts[i].fake ? 'is-fake' : 'is-real');
-      });
+    function answerHal(pickedFake) {
+      const r = HAL_ROUNDS[halIdx];
+      const correct = pickedFake === r.isFake;
+      const realBtn = document.getElementById('halRealBtn');
+      const fakeBtn = document.getElementById('halFakeBtn');
+      realBtn.disabled = true;
+      fakeBtn.disabled = true;
 
-      const caught = r.opts[choiceIdx].fake;
-      if (caught && !halDoneSet.has(halIdx)) halScore++;
-      halDoneSet.add(halIdx);
+      if (pickedFake) fakeBtn.classList.add(correct ? 'correct' : 'wrong');
+      else realBtn.classList.add(correct ? 'correct' : 'wrong');
 
-      document.getElementById('halMeta').textContent = `Round ${halIdx + 1} of 3 • Score: ${halScore} / 3`;
+      halSolved.add(halIdx);
+      document.getElementById('halCounter').textContent = `Round ${halIdx + 1} / 3 • Solved ${halSolved.size} / 3`;
+
       const fb = document.getElementById('halFeedback');
-      fb.className = 'hal-fb show';
-      fb.innerHTML = `<strong>${caught ? 'Busted! 🎯' : 'Watch out! 👀'}</strong> ${r.why}`;
+      fb.className = 'hal-feedback explanation-text show';
+      fb.innerHTML = `<strong>${correct ? 'Spot on! 🎯' : 'Watch out! 👀'}</strong> ${r.fb}`;
 
       const nextBtn = document.getElementById('halNextBtn');
       nextBtn.style.display = 'inline-flex';
       nextBtn.textContent = halIdx < 2 ? 'Next Round →' : 'Play Again ↻';
 
-      if (halDoneSet.size === 3) markExplored('3A');
+      if (halSolved.size >= 2) markExplored('2B');
     }
 
-    function nextHal() {
-      if (halIdx < 2) {
-        halIdx++;
-      } else {
-        halIdx = 0;
-        halScore = 0;
-      }
+    function nextHalRound() {
+      halIdx = halIdx < 2 ? halIdx + 1 : 0;
       renderHal();
     }
 
-    // 3B: Prompt Glow-Up Gallery (5 scenarios)
-    const promptData = [
+    /* =========================================================================
+       6. CHAPTER 3: 5-SCENARIO PROMPT GLOW-UP LAB (NO H-SCROLL)
+       ========================================================================= */
+    const PROMPTS = [
       {
-        tab: 'Pharmacology',
-        bad: 'Tell me about diuretics.',
-        badNote: 'Too vague—gives long paragraphs that are hard to compare before a quiz.',
-        good: 'Act as a pharmacology tutor (EU drug names). Make a compact table comparing Loop, Thiazide, and K+-sparing diuretics: Nephron Site, Target, K+/Ca2+ effect, and 1 exam trap. Max 6 words/cell.',
-        goodNote: 'Tight, scannable, high-yield exam table.',
-        formula: ['Role: Pharm tutor', 'Constraint: EU names, <6 words', 'Format: Compact table']
+        title: '1. Pathophysiology',
+        before: 'Explain heart failure to me.',
+        after: 'Act as a cardiology tutor for a 3rd-year med student in Poland (ESC guidelines). Explain HFrEF vs HFpEF as a 4-step cause-and-effect chain (mechanism → hemodynamics → echo EF → first-line pillars), then ask me 1 recall question.',
+        why: 'Forces mechanism-first clarity and ends with active recall instead of a generic wall of text.'
       },
       {
-        tab: 'Pathophysiology',
-        bad: 'Explain heart failure.',
-        badNote: 'Generic Wikipedia-style wall of text you skim and forget.',
-        good: 'Act as a cardiology tutor for a 3rd-year med student in Poland (ESC guidelines). Explain HFrEF vs HFpEF as a 4-step cause-and-effect chain, then ask me 1 recall question.',
-        goodNote: 'Forces mechanism-first learning + active recall.',
-        formula: ['Role: Cardiology tutor', 'Constraint: ESC, 4 steps', 'Format: Chain + 1 Q']
+        title: '2. OSCE Prep',
+        before: 'Give me a chest pain case.',
+        after: 'Act as a standardized patient in an OSCE station with acute chest pain. Give me ONLY the triage vitals and 1 sentence of chief complaint. Hide the diagnosis, wait for my history/exam questions, and grade me with a short OSCE rubric at the end.',
+        why: 'Stops ChatGPT from spoiling the diagnosis and turns it into a realistic bedside rehearsal.'
       },
       {
-        tab: 'OSCE Patient Sim',
-        bad: 'Give me a chest pain case.',
-        badNote: 'Spoils the diagnosis at the bottom before you even think.',
-        good: 'Act as a 58-year-old patient in the ER with acute dyspnea. Give ONLY triage vitals and 1 sentence of symptoms. Hide the diagnosis—wait for my history & physical exam questions.',
-        goodNote: 'Turns ChatGPT into a real bedside OSCE rehearsal.',
-        formula: ['Role: ER patient', 'Constraint: Hide diagnosis', 'Format: Interactive Q&A']
+        title: '3. Pharmacology',
+        before: 'Compare ACE inhibitors and ARBs.',
+        after: 'Act as a pharmacology tutor using EU/EMA drug names. Make a compact exam table comparing ACE inhibitors vs ARBs: Mechanism, Bradykinin/Cough, Hyperkalemia risk, Pregnancy status, and 2 common European examples. Max 6 words per cell.',
+        why: 'Locks in EU drug names and forces a tight, scannable pre-exam table.'
       },
       {
-        tab: 'Exam Active Recall',
-        bad: 'Quiz me on antibiotics.',
-        badNote: 'Dumps 10 questions and answers all at once.',
-        good: 'Act as a friendly Polish med school oral examiner (egzamin ustny) on Beta-lactams vs Macrolides. Ask ONLY 1 short clinical question at a time, wait for my answer, and grade it gently.',
-        goodNote: 'Simulates real oral exam pressure with instant coaching.',
-        formula: ['Role: Oral examiner', 'Constraint: 1 Q at a time', 'Format: Wait & grade']
+        title: '4. Flashcards',
+        before: 'Make flashcards from my notes.',
+        after: 'Turn the lecture notes below into 8 Anki-ready Cloze deletion cards (using {{c1::...}} syntax). Focus ONLY on high-yield mechanisms, lab cutoffs, and classic exam traps—no fluff.',
+        why: 'Outputs clean Anki Cloze syntax you can paste straight into your deck.'
       },
       {
-        tab: 'Anatomy / Mechanism',
-        bad: 'Explain cranial nerves.',
-        badNote: 'Overwhelming list of all 12 nerves with zero clinical hooks.',
-        good: 'Act as an anatomy tutor. Group Cranial Nerves IX, X, XI, XII by brainstem exit and clinical bedside test. Add 1 classic lesion sign per nerve in bullet points.',
-        goodNote: 'Focused scope tied directly to bedside neuro exams.',
-        formula: ['Role: Anatomy tutor', 'Constraint: CN IX–XII only', 'Format: Clinical bullets']
+        title: '5. Lecture Notes',
+        before: 'Summarize these pathology notes.',
+        after: 'Using ONLY the messy pathology notes I paste below, extract 6 high-yield exam bullets (Bold key term + 1-line clinical link). If a dose or cutoff is missing from my notes, flag it as [Verify in textbook] instead of guessing.',
+        why: 'Keeps the AI strictly grounded in your professor’s notes and prevents silent hallucinations.'
       }
     ];
+    let activePromptIdx = 0;
+    const exploredPrompts = new Set([0]);
 
-    let pIdx = 0;
-    let pShowGood = true;
-    const triedPrompts = new Set([0]);
-
-    function initPrompts() {
-      const strip = document.getElementById('promptPills');
-      strip.innerHTML = promptData.map((p, i) => `
-        <button class="scenario-pill ${i === 0 ? 'active' : ''}" onclick="selectPrompt(${i}, this)">${p.tab}</button>
+    function renderScenarioGrid() {
+      const grid = document.getElementById('scenarioGrid');
+      grid.innerHTML = PROMPTS.map((p, i) => `
+        <button class="scenario-btn ${i === activePromptIdx ? 'active' : ''} ${i === 4 ? 'span-full' : ''}" onclick="selectScenario(${i})">
+          <span>${p.title}</span>
+          <span class="sc-check">${exploredPrompts.has(i) ? '✓' : ''}</span>
+        </button>
       `).join('');
-      renderPrompt();
+
+      const cur = PROMPTS[activePromptIdx];
+      document.getElementById('beforePrompt').textContent = `“${cur.before}”`;
+      document.getElementById('afterPrompt').textContent = cur.after;
+      document.getElementById('whyPrompt').innerHTML = `<strong>Why it works:</strong> ${cur.why}`;
+      document.getElementById('promptCounter').textContent = `Explored ${exploredPrompts.size} / 5 — try at least 2`;
     }
 
-    function selectPrompt(idx, btn) {
-      pIdx = idx;
-      document.querySelectorAll('#promptPills .scenario-pill').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      triedPrompts.add(idx);
-      if (triedPrompts.size >= 2) markExplored('3B');
-      renderPrompt();
+    function selectScenario(idx) {
+      activePromptIdx = idx;
+      exploredPrompts.add(idx);
+      renderScenarioGrid();
+      if (exploredPrompts.size >= 2) markExplored('3A');
     }
 
-    function setPromptView(good) {
-      pShowGood = good;
-      renderPrompt();
-    }
-
-    function renderPrompt() {
-      const p = promptData[pIdx];
-      document.getElementById('pBadBtn').className = `seg-btn ${!pShowGood ? 'active-terra' : ''}`;
-      document.getElementById('pGoodBtn').className = `seg-btn ${pShowGood ? 'active-sage' : ''}`;
-      const box = document.getElementById('promptBox');
-      box.className = `prompt-box ${pShowGood ? '' : 'bad'}`;
-      document.getElementById('promptText').textContent = `“${pShowGood ? p.good : p.bad}”`;
-      document.getElementById('promptNote').innerHTML = `<strong>${pShowGood ? 'Why it works:' : 'Why it flops:'}</strong> ${pShowGood ? p.goodNote : p.badNote}`;
-      document.getElementById('formulaChips').innerHTML = pShowGood
-        ? p.formula.map((f) => `<span class="formula-chip">${f}</span>`).join('')
-        : '';
-      document.getElementById('copyPromptBtn').style.display = pShowGood ? 'inline-flex' : 'none';
-    }
-
-    function copyPrompt() {
-      copySafe(promptData[pIdx].good, document.getElementById('copyPromptBtn'), '📋 Copy Good Prompt');
+    function copyCurrentScenario(btnEl) {
+      const el = document.getElementById('afterPrompt');
+      copyTextToClipboard(el.textContent, btnEl, el);
     }
 
     /* =========================================================================
-       7. CHAPTER 4 LOGIC (4A Think Boost, 4B 3-Row Switcher, 4C @study Mode)
+       7. CHAPTER 4: THINK DEMO, 3-ROW SPLIT & PRIVACY SWITCHBOARD
        ========================================================================= */
-    let devHint = 'mobile';
+    let thinkDevice = 'mobile';
     let thinkOn = false;
 
-    function setDeviceHint(dev) {
-      devHint = dev;
-      document.getElementById('devMob').className = `seg-btn ${dev === 'mobile' ? 'active-sage' : ''}`;
-      document.getElementById('devDesk').className = `seg-btn ${dev === 'desktop' ? 'active-sage' : ''}`;
-      renderThinkBtn();
+    function setThinkDevice(dev) {
+      thinkDevice = dev;
+      document.getElementById('devMobBtn').className = `seg-btn ${dev === 'mobile' ? 'active' : ''}`;
+      document.getElementById('devDeskBtn').className = `seg-btn ${dev === 'desktop' ? 'active' : ''}`;
+      renderThinkDemo();
     }
 
-    function toggleThinkBoost() {
+    function toggleThinkDemo() {
       thinkOn = !thinkOn;
-      renderThinkBtn();
-      if (thinkOn) markExplored('4A');
+      renderThinkDemo();
+      markExplored('4A');
     }
 
-    function renderThinkBtn() {
+    function renderThinkDemo() {
       const btn = document.getElementById('thinkToggleBtn');
-      const status = document.getElementById('thinkStatus');
-      btn.className = `think-pill ${thinkOn ? 'on' : ''}`;
-      if (devHint === 'mobile') {
+      const lbl = document.getElementById('thinkStateLabel');
+      btn.className = `think-btn ${thinkOn ? 'on' : ''}`;
+      if (thinkDevice === 'mobile') {
         btn.textContent = thinkOn ? '🧠 Think harder: ON' : '💡 Tap + → Think harder';
       } else {
         btn.textContent = thinkOn ? '🧠 Think: ON' : '💡 Click "Think"';
       }
-      status.textContent = thinkOn ? 'Deeper clinical reasoning active!' : 'Everyday fast mode';
+      lbl.textContent = thinkOn ? 'Step-by-step clinical reasoning active' : 'Everyday Fast (GPT-5.6 Luna)';
     }
 
     // 4B: Custom Instructions vs Memory vs Projects
-    const polandTemplate = `I am a medical student in Poland.
+    const CUSTOM_INST_TPL = `I am a medical student in Poland.
 - Always use European guidelines (ESC, EMA) and SI units.
-- Use concise bullet points or compact tables.
+- Keep answers concise with bullet points or compact tables.
 - Explain mechanisms ("why") before clinical takeaways.
-- If unsure of an exact dose or trial, tell me to verify in Vera Health instead of guessing.`;
+- If unsure of an exact dose or trial name, tell me to verify in Vera Health instead of guessing.`;
 
-    const ruleTabsData = [
+    const PROJECT_INST_TPL = `This Project is for my Internal Medicine & Cardiology block.
+- Reference my uploaded PDFs first; flag anything not in my slides.
+- Use ESC guidelines and European drug names.
+- When I say "quiz me", ask 1 viva-style question at a time.`;
+
+    const CMP_DATA = [
       {
-        title: 'Custom Instructions (Deterministic — fires EVERY chat)',
-        body: 'Set once in <strong>Settings → Personalization</strong>. Injected verbatim into every new chat—the #1 place for your permanent Poland med-school rules.',
-        showCopy: true
+        title: 'Custom Instructions (Permanent Global Rules)',
+        desc: 'Set once in <strong>Settings → Personalization</strong>. Injected verbatim into every new chat—the #1 place for your Poland med-school basics.',
+        tpl: CUSTOM_INST_TPL,
+        btnLbl: '📋 Copy Custom Instructions'
       },
       {
-        title: 'Memory (Probabilistic — ChatGPT decides when to recall)',
-        body: 'Saves facts you mention over time. Great for personal study habits, but <strong>prune stale facts once a month</strong> (Settings → Personalization → Memory) so old chats don’t clutter answers.',
-        showCopy: false
+        title: 'Memory (Auto-Saved Sticky Notes)',
+        desc: 'ChatGPT saves helpful facts about your study style over time. Great for convenience, but check <strong>Settings → Personalization → Memory</strong> once a month to delete stale or random notes.',
+        tpl: null
       },
       {
-        title: 'Projects (Subject Folders — isolates files & rules)',
-        body: 'Create 1 folder per class (e.g., <em>Cardiology</em>, <em>Pharmacology</em>) so subjects never bleed together. <strong>Free plan note:</strong> allows up to <strong>5 uploaded files per Project</strong>.',
-        showCopy: false
+        title: 'Projects (Subject Folders)',
+        desc: 'Create 1 folder per subject (e.g., <em>Internal Med</em>, <em>Pharmacology</em>) so files and instructions stay isolated. <strong>Free plan note:</strong> capped at <strong>5 files per Project</strong> (merge weekly slides into 1 PDF!).',
+        tpl: PROJECT_INST_TPL,
+        btnLbl: '📋 Copy Project Instructions'
       }
     ];
+    const seenCmpTabs = new Set([0]);
 
-    const visitedRuleTabs = new Set([0]);
-
-    function selectRuleTab(idx) {
-      visitedRuleTabs.add(idx);
-      document.querySelectorAll('.row-tab').forEach((b, i) => {
+    function selectCmpTab(idx) {
+      seenCmpTabs.add(idx);
+      document.querySelectorAll('#cmpTabs .tab-3').forEach((b, i) => {
         b.classList.toggle('active', i === idx);
-        b.classList.toggle('visited', visitedRuleTabs.has(i));
+        b.classList.toggle('seen', seenCmpTabs.has(i));
       });
-      renderRulePanel(idx);
-      if (visitedRuleTabs.size === 3) markExplored('4B');
+      renderCmpPanel(idx);
+      if (seenCmpTabs.size >= 3) markExplored('4B');
     }
 
-    function renderRulePanel(idx) {
-      const d = ruleTabsData[idx];
-      const panel = document.getElementById('rulePanel');
+    function renderCmpPanel(idx) {
+      const d = CMP_DATA[idx];
+      const panel = document.getElementById('cmpPanel');
       panel.innerHTML = `
         <div style="font-weight:700;margin-bottom:6px;">${d.title}</div>
-        <p style="color:var(--mocha);">${d.body}</p>
-        ${d.showCopy ? `<div class="template-pre">${polandTemplate}</div><button class="copy-btn" id="copyTplBtn" onclick="copyTemplate()">📋 Copy Poland Med Student Template</button>` : ''}
+        <p class="explanation-text" style="color:var(--cocoa);">${d.desc}</p>
+        ${d.tpl ? `<div class="template-box" id="cmpTplBox">${d.tpl}</div><button class="copy-btn" onclick="copyTextToClipboard(document.getElementById('cmpTplBox').textContent, this, document.getElementById('cmpTplBox'))">${d.btnLbl}</button>` : ''}
       `;
     }
 
-    function copyTemplate() {
-      copySafe(polandTemplate, document.getElementById('copyTplBtn'), '📋 Copy Poland Med Student Template');
+    // 4C: Memory & Privacy Switchboard
+    const SWITCHES = [
+      { id: 's1', title: 'Reference Saved Memories', desc: 'Keep ON for study style, prune old clutter monthly.', on: true },
+      { id: 's2', title: 'Reference Chat History', desc: 'Helpful for continuity; turn OFF if old random chats bias new ones.', on: true },
+      { id: 's3', title: 'Temporary Chat for sensitive cases', desc: 'Incognito mode—never saves to Memory or history.', on: false },
+      { id: 's4', title: 'Zero real patient names / PESEL', desc: 'Always anonymize clinical cases before pasting.', on: true }
+    ];
+    const flippedSwitches = new Set();
+
+    function renderSwitchboard() {
+      const box = document.getElementById('switchboardList');
+      box.innerHTML = SWITCHES.map((s, i) => `
+        <div class="switch-row ${s.on ? 'on' : ''}">
+          <div>
+            <div style="font-size:14px;font-weight:700;">${s.title}</div>
+            <div class="explanation-text" style="font-size:12.5px;color:var(--cocoa);">${s.desc}</div>
+          </div>
+          <button class="switch-toggle ${s.on ? 'on' : ''}" role="switch" aria-checked="${s.on}" onclick="toggleSwitch(${i})">
+            <span class="switch-knob"></span>
+          </button>
+        </div>
+      `).join('');
     }
 
-    // 4C: @study Mode Demo
-    function setStudyMode(active) {
-      document.getElementById('studyNormalBtn').className = `seg-btn ${!active ? 'active-terra' : ''}`;
-      document.getElementById('studyActiveBtn').className = `seg-btn ${active ? 'active-sage' : ''}`;
-      const panel = document.getElementById('studyDemoPanel');
-      if (!active) {
-        panel.innerHTML = '<strong>Regular Chat:</strong> Dumps a 4-paragraph lecture on loop diuretics and hypokalemia. Easy to nod along, easy to forget by tomorrow’s exam.';
-      } else {
-        panel.innerHTML = '<strong>@study Mode (Socratic Tutor):</strong> “Before I explain, where in the nephron does furosemide act—and what happens to Na⁺ delivery downstream?” <em>(Waits for your answer and coaches you 1 step at a time!)</em>';
-        markExplored('4C');
-      }
+    function toggleSwitch(idx) {
+      SWITCHES[idx].on = !SWITCHES[idx].on;
+      flippedSwitches.add(idx);
+      renderSwitchboard();
+      if (flippedSwitches.size >= 2) markExplored('4C');
     }
 
     /* =========================================================================
-       8. CHAPTER 5 LOGIC (5A Tool Picker, 5B Vera Health Walkthrough)
+       8. CHAPTER 5: POLAND STACK & VERA HEALTH WALKTHROUGH
        ========================================================================= */
-    const toolVerdicts = {
-      pdfs: {
+    const TOOL_DATA = {
+      pdf: {
         title: 'Gemini Notebook (NotebookLM) — $0 Free',
-        desc: 'Answers strictly from YOUR uploaded lecture PDFs with clickable inline citations. Free gives 100 notebooks with up to 50 sources each.'
+        body: 'Reads ONLY your uploaded lecture PDFs with clickable inline citations—zero outside guessing. Free gives 100 notebooks with 50 sources each.'
       },
-      drugs: {
-        title: 'Vera Health (or CliniAtlas / DR. INFO) — $0 Free',
-        desc: 'Free for verified med students in Poland. Searches peer-reviewed papers & European guidelines first, with drug interaction checks and ward calculators.'
+      dose: {
+        title: 'Vera Health (or CliniAtlas) — $0 Free',
+        body: 'Free for verified med students in Poland. Vera Health (CE-marked, GDPR) searches 60M+ papers & guidelines first; CliniAtlas adds EU/EMA labels + Polish UI.'
       },
-      recall: {
-        title: 'ChatGPT Free (+ @study Mode) — $0 Free',
-        desc: 'Best conversational tutor for plain-language analogies, active recall drills, and interactive OSCE patient practice.'
+      osce: {
+        title: 'ChatGPT Free (@study Mode + Projects)',
+        body: 'Unbeatable for interactive OSCE patient roleplay, Socratic oral exam drills, and organizing notes by subject.'
+      },
+      simple: {
+        title: 'ChatGPT Free (Fresh Chat + Analogy Prompt)',
+        body: 'Open a fresh chat so the desk is clean and ask for a plain-language analogy or 4-step mechanism chain.'
       }
     };
+    const triedTools = new Set(['pdf']);
 
-    const pickedTools = new Set(['pdfs']);
-
-    function pickTool(key, btnEl) {
-      document.querySelectorAll('.picker-btn').forEach((b) => b.classList.remove('active'));
+    function selectTool(key, btnEl) {
+      document.querySelectorAll('#toolGrid .tool-btn').forEach((b) => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
-      const v = toolVerdicts[key];
-      document.getElementById('toolVerdict').innerHTML = `<h4>${v.title}</h4><p style="color:#E5DDD5;">${v.desc}</p>`;
-      pickedTools.add(key);
-      if (pickedTools.size >= 2) markExplored('5A');
+      const d = TOOL_DATA[key];
+      document.getElementById('toolVerdictBox').innerHTML = `<h4>${d.title}</h4><p style="color:#E7DFD5;">${d.body}</p>`;
+      triedTools.add(key);
+      if (triedTools.size >= 2) markExplored('5A');
     }
 
-    // 5B: Vera Health 3-Tab Walkthrough
-    function setVeraTab(tab, btnEl) {
-      document.querySelectorAll('#veraTabs .scenario-pill').forEach((b) => b.classList.remove('active'));
-      btnEl.classList.add('active');
+    // 5B: Vera Health Walkthrough
+    const seenVeraTabs = new Set(['cite']);
+
+    function selectVeraTab(tab, btnEl) {
+      seenVeraTabs.add(tab);
+      document.querySelectorAll('#veraTabBar .tab-3').forEach((b) => {
+        b.classList.toggle('active', b.dataset.v === tab);
+        b.classList.toggle('seen', seenVeraTabs.has(b.dataset.v));
+      });
       ['cite', 'drug', 'calc'].forEach((t) => {
         document.getElementById('vera-' + t).style.display = t === tab ? 'block' : 'none';
       });
-      markExplored('5B');
+      if (seenVeraTabs.size >= 2) markExplored('5B');
     }
 
-    function showCitation(num, btnEl) {
-      document.querySelectorAll('.cite-btn').forEach((b) => b.classList.remove('active'));
+    function showVeraCitation(num, btnEl) {
+      document.querySelectorAll('.cite-chip').forEach((c) => c.classList.remove('active'));
       btnEl.classList.add('active');
-      const out = document.getElementById('citeOutput');
+      const out = document.getElementById('veraCiteOut');
       out.style.display = 'flex';
       out.innerHTML = num === 1
-        ? '<span>✅</span><div><strong>[1] ESC Guidelines for CVD in Pregnancy (Class I, Level B):</strong> Recommends oral labetalol, methyldopa, or ER nifedipine as first-line therapy.</div>'
-        : '<span>✅</span><div><strong>[2] EMA Safety Review &amp; ESC Guidelines:</strong> ACEi and ARBs are strictly contraindicated in pregnancy due to fetal renal toxicity.</div>';
-      markExplored('5B');
+        ? '<span>✅</span><div class="explanation-text"><strong>[1] 2024 ESC Guidelines for Atrial Fibrillation (Class I, Level A):</strong> DOACs are preferred over VKAs in eligible patients to reduce stroke and bleeding risk.</div>'
+        : '<span>✅</span><div class="explanation-text"><strong>[2] ESC AF Management Guidelines:</strong> Beta-blockers, diltiazem, or verapamil are first-line for rate control in LVEF &gt;40% (beta-blockers preferred in HFrEF).</div>';
     }
 
     // Mini CHA2DS2-VASc Calculator
-    const calcFactors = [
-      { id: 'c', label: 'Congestive Heart Failure', pts: 1 },
-      { id: 'h', label: 'Hypertension', pts: 1 },
-      { id: 'a75', label: 'Age ≥ 75 years', pts: 2 },
-      { id: 'd', label: 'Diabetes Mellitus', pts: 1 },
-      { id: 's', label: 'Prior Stroke / TIA', pts: 2 },
-      { id: 'v', label: 'Vascular Disease (MI, PAD)', pts: 1 },
-      { id: 'a65', label: 'Age 65–74 years', pts: 1 },
-      { id: 'f', label: 'Female sex', pts: 1 }
+    const CALC_ITEMS = [
+      { id: 'c', label: 'C — Congestive Heart Failure', pts: 1 },
+      { id: 'h', label: 'H — Hypertension', pts: 1 },
+      { id: 'a75', label: 'A₂ — Age ≥ 75 years', pts: 2 },
+      { id: 'd', label: 'D — Diabetes Mellitus', pts: 1 },
+      { id: 's2', label: 'S₂ — Prior Stroke / TIA', pts: 2 },
+      { id: 'v', label: 'V — Vascular Disease (MI, PAD)', pts: 1 },
+      { id: 'a65', label: 'A — Age 65–74 years', pts: 1 },
+      { id: 'f', label: 'Sc — Female sex', pts: 1 }
     ];
-    const calcChecked = {};
+    const calcState = {};
 
     function renderCalc() {
-      const box = document.getElementById('calcContainer');
-      box.innerHTML = calcFactors.map((f) => {
-        const on = !!calcChecked[f.id];
+      const box = document.getElementById('calcList');
+      box.innerHTML = CALC_ITEMS.map((item) => {
+        const on = !!calcState[item.id];
         return `
-          <button type="button" class="calc-row ${on ? 'checked' : ''}" onclick="toggleCalc('${f.id}')">
-            <span>${on ? '☑' : '☐'} ${f.label}</span>
-            <span style="color:var(--sage);font-weight:700;">+${f.pts}</span>
+          <button type="button" class="calc-item ${on ? 'checked' : ''}" onclick="toggleCalc('${item.id}')">
+            <span>${on ? '☑' : '☐'} ${item.label}</span>
+            <span style="color:var(--sage-dark);font-weight:700;">+${item.pts}</span>
           </button>
         `;
       }).join('');
 
-      const score = calcFactors.reduce((sum, f) => sum + (calcChecked[f.id] ? f.pts : 0), 0);
-      document.getElementById('calcScore').textContent = score;
+      const score = CALC_ITEMS.reduce((sum, item) => sum + (calcState[item.id] ? item.pts : 0), 0);
+      document.getElementById('calcScoreNum').textContent = score;
       let msg = 'Low risk — anticoagulation generally not needed.';
       if (score === 1) msg = 'Borderline — consider DOAC (unless 1 pt is female sex alone).';
       if (score >= 2) msg = 'Elevated risk — oral anticoagulation (DOAC preferred) recommended.';
-      document.getElementById('calcAdvice').textContent = msg;
+      document.getElementById('calcTakeaway').textContent = msg;
     }
 
     function toggleCalc(id) {
-      calcChecked[id] = !calcChecked[id];
-      if (id === 'a75' && calcChecked.a75) calcChecked.a65 = false;
-      if (id === 'a65' && calcChecked.a65) calcChecked.a75 = false;
+      calcState[id] = !calcState[id];
+      if (id === 'a75' && calcState.a75) calcState.a65 = false;
+      if (id === 'a65' && calcState.a65) calcState.a75 = false;
       renderCalc();
-      markExplored('5B');
     }
 
     /* =========================================================================
-       9. INITIALIZE ON LOAD
+       9. INITIALIZATION
        ========================================================================= */
-    initSorter();
+    loadState();
+    renderDesk();
     renderHal();
-    initPrompts();
-    renderRulePanel(0);
-    pickTool('pdfs', document.querySelector('.picker-btn[data-tool="pdfs"]'));
+    renderScenarioGrid();
+    renderThinkDemo();
+    renderCmpPanel(0);
+    renderSwitchboard();
+    selectTool('pdf', document.querySelector('#toolGrid .tool-btn[data-t="pdf"]'));
     renderCalc();
-    updateAllProgressUI();
+    syncExplorationUI();
+    switchChapter(state.chapter);
   </script>
 </body>
 </html>
